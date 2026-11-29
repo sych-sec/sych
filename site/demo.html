@@ -31,12 +31,23 @@
     <h1>Demo</h1>
     <p class="lead">Screens from the real code, with sample data. The Slack messages are what
       <code>sych notify test --samples</code> sends, drawn from their Block Kit. The CLI output comes from the real
-      binary on a demo database. The web UI is a clickable mockup: it is planned.</p>
+      binary on a demo database. The web UI is planned; its mockup is clickable.</p>
     <div class="actions">
+      <a class="btn" href="#web">Web UI</a>
       <a class="btn" href="#slack">Slack</a>
       <a class="btn" href="#cli">CLI</a>
-      <a class="btn" href="#web">Web UI</a>
       <a class="btn" href="#planned">Planned</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="web">
+  <div class="wrap">
+    <h2>Web UI <span class="badge-plan">planned</span></h2>
+    <p class="sub">A design mockup of the planned web UI: Go templates and htmx, embedded in the binary, over the same service
+      layer as the API. The pages are static with demo data; you can click through them.</p>
+    <div class="shots">
+      <a href="web/index.html"><img src="img/web/index.jpg" width="1280" height="800" loading="lazy" alt="Web UI mockup: Overview">Overview<span>Sources, the last good tick, what needs you.</span></a><a href="web/cases.html"><img src="img/web/cases.jpg" width="1280" height="800" loading="lazy" alt="Web UI mockup: Cases">Cases<span>Filter cases by level, status and subject.</span></a><a href="web/case.html"><img src="img/web/case.jpg" width="1280" height="800" loading="lazy" alt="Web UI mockup: Case #41">Case #41<span>Timeline, findings, the LLM note, actions.</span></a><a href="web/review.html"><img src="img/web/review.jpg" width="1280" height="800" loading="lazy" alt="Web UI mockup: Review an action">Review an action<span>Approve or reject, with a reason.</span></a><a href="web/proposals.html"><img src="img/web/proposals.jpg" width="1280" height="800" loading="lazy" alt="Web UI mockup: Proposals">Proposals<span>What the LLM proposed, waiting for a person.</span></a><a href="web/actions.html"><img src="img/web/actions.jpg" width="1280" height="800" loading="lazy" alt="Web UI mockup: Live actions">Live actions<span>Rules sych made, with their end.</span></a><a href="web/actions-history.html"><img src="img/web/actions-history.jpg" width="1280" height="800" loading="lazy" alt="Web UI mockup: Action history">Action history<span>Every action and how it ended.</span></a><a href="web/findings.html"><img src="img/web/findings.jpg" width="1280" height="800" loading="lazy" alt="Web UI mockup: Findings">Findings<span>Raw findings, log text shown as text.</span></a><a href="web/health.html"><img src="img/web/health.jpg" width="1280" height="800" loading="lazy" alt="Web UI mockup: Health">Health<span>Blind and failing sources and checks.</span></a><a href="web/config.html"><img src="img/web/config.jpg" width="1280" height="800" loading="lazy" alt="Web UI mockup: Config">Config<span>The running config, read only.</span></a><a href="web/users.html"><img src="img/web/users.jpg" width="1280" height="800" loading="lazy" alt="Web UI mockup: Users">Users<span>Local users and roles.</span></a><a href="web/tokens.html"><img src="img/web/tokens.jpg" width="1280" height="800" loading="lazy" alt="Web UI mockup: Tokens">Tokens<span>API tokens, shown once.</span></a><a href="web/audit.html"><img src="img/web/audit.jpg" width="1280" height="800" loading="lazy" alt="Web UI mockup: Audit">Audit<span>Who changed what, and why.</span></a><a href="web/login.html"><img src="img/web/login.jpg" width="1280" height="800" loading="lazy" alt="Web UI mockup: Login">Login<span>Login and access errors.</span></a>
     </div>
   </div>
 </section>
@@ -308,16 +319,6 @@ pack rails kind=victorialogs: Rails default request log with log_tags [:request_
   </div>
 </section>
 
-<section class="block" id="web">
-  <div class="wrap">
-    <h2>Web UI <span class="badge-plan">planned</span></h2>
-    <p class="sub">A design mockup of the planned web UI: Go templates and htmx, embedded in the binary, over the same service
-      layer as the API. The pages are static with demo data; you can click through them.</p>
-    <div class="shots">
-      <a href="web/index.html">Overview<span>Sources, the last good tick, what needs you.</span></a><a href="web/cases.html">Cases<span>Filter cases by level, status and subject.</span></a><a href="web/case.html">Case #41<span>Timeline, findings, the LLM note, actions.</span></a><a href="web/review.html">Review an action<span>Approve or reject, with a reason.</span></a><a href="web/proposals.html">Proposals<span>What the LLM proposed, waiting for a person.</span></a><a href="web/actions.html">Live actions<span>Rules sych made, with their end.</span></a><a href="web/actions-history.html">Action history<span>Every action and how it ended.</span></a><a href="web/findings.html">Findings<span>Raw findings, log text shown as text.</span></a><a href="web/health.html">Health<span>Blind and failing sources and checks.</span></a><a href="web/config.html">Config<span>The running config, read only.</span></a><a href="web/users.html">Users<span>Local users and roles.</span></a><a href="web/tokens.html">Tokens<span>API tokens, shown once.</span></a><a href="web/audit.html">Audit<span>Who changed what, and why.</span></a><a href="web/login.html">Login<span>Login and access errors.</span></a>
-    </div>
-  </div>
-</section>
 
 <section class="block" id="planned">
   <div class="wrap">

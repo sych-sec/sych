@@ -8,7 +8,7 @@ files. `.github/workflows/pages.yml` publishes this directory as it is.
 | `index.html`, `uk.html`, `demo.html`, `modules.html` | `go run ./internal/tools/site`, from the templates in `internal/tools/site/pages/`; `uk.html` is the Ukrainian version of `index.html` |
 | `style.css` | by hand |
 | `web/` | the web UI design mockup, turned into static pages; it is not generated |
-| `img/` | screenshots of the pages above, for the README; made by hand with a browser |
+| `img/` | screenshots for the README, and `img/web/` thumbnails of the web UI mockup for the demo page; made by hand with a browser |
 
 The Slack screens come from `notify.Samples()` through the real Slack renderer
 (`modules/slack`). The CLI screens are the real output of the binary on a

@@ -115,8 +115,10 @@ table.mods td:first-child { white-space: nowrap; }
 .sl-thread-label { color: var(--sl-link); font-size: 13px; font-weight: 700; padding: 2px 12px; }
 .slack + .cap, .cap { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
 
-.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-.shots a { display: block; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: var(--text); }
-.shots a span { display: block; color: var(--muted); font-size: 13px; }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.shots a { display: block; padding: 10px 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: var(--text); font-weight: 600; }
+.shots a:hover { border-color: var(--link); }
+.shots img { display: block; width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--line); margin-bottom: 10px; }
+.shots a span { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
 
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 24px 0 40px; margin-top: 24px; }
