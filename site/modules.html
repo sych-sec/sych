@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="sych watches the logs and the CDN edge of web applications, groups findings into cases, tells people and acts only within the rules you write.">
+<title>sych modules</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg>sych</a>
+    <span class="wip">work in progress</span>
+    <nav aria-label="Site">
+      <a href="index.html">About</a>
+      <a href="demo.html">Demo</a>
+      <a href="modules.html" aria-current="page">Modules</a>
+      <a href="https://github.com/sych-sec/sych/tree/main/docs">Docs</a>
+      <a href="https://github.com/sych-sec/sych">GitHub</a>
+      <a href="uk.html" lang="uk" hreflang="uk">Українська</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Modules</h1>
+    <p class="lead">Every source, notifier, LLM provider, investigator, feed and action is a module. A module knows nothing
+      about cases, levels or guardrails: those live in the core. The module API is a public contract.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/sych-sec/sych/blob/main/docs/specs/core/module-api.md">Module API spec</a>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Sources</h2>
+    <div class="tbl"><table class="mods">
+      <thead><tr><th>Name</th><th>What it does</th><th>State</th><th>Spec</th></tr></thead>
+      <tbody>
+      <tr><td><code>victorialogs</code></td><td>Victoria Logs: LogsQL checks, control queries, enrichment.</td>
+        <td><span class="badge-done">built</span></td>
+        <td><a href="https://github.com/sych-sec/sych/blob/main/docs/specs/modules/victorialogs.md">modules/victorialogs.md</a></td></tr>
+      <tr><td><code>cloudflare</code></td><td>Cloudflare GraphQL Analytics: firewall events and edge requests, on any plan.</td>
+        <td><span class="badge-done">built</span></td>
+        <td><a href="https://github.com/sych-sec/sych/blob/main/docs/specs/modules/cloudflare.md">modules/cloudflare.md</a></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Packs</h2>
+    <div class="tbl"><table class="mods">
+      <thead><tr><th>Name</th><th>What it does</th><th>State</th><th>Spec</th></tr></thead>
+      <tbody>
+      <tr><td><code>ingress-nginx</code></td><td>Checks for the Kubernetes ingress-nginx access log.</td>
+        <td><span class="badge-done">built</span></td>
+        <td><a href="https://github.com/sych-sec/sych/blob/main/docs/specs/core/packs.md">core/packs.md</a></td></tr>
+      <tr><td><code>rails</code></td><td>Checks for the default Rails request log.</td>
+        <td><span class="badge-done">built</span></td>
+        <td><a href="https://github.com/sych-sec/sych/blob/main/docs/specs/core/packs.md">core/packs.md</a></td></tr>
+      <tr><td><code>lograge</code></td><td>Checks for Rails with lograge.</td>
+        <td><span class="badge-done">built</span></td>
+        <td><a href="https://github.com/sych-sec/sych/blob/main/docs/specs/core/packs.md">core/packs.md</a></td></tr>
+      <tr><td><code>cloudflare</code></td><td>Checks for the Cloudflare edge.</td>
+        <td><span class="badge-done">built</span></td>
+        <td><a href="https://github.com/sych-sec/sych/blob/main/docs/specs/core/packs.md">core/packs.md</a></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Notifiers</h2>
+    <div class="tbl"><table class="mods">
+      <thead><tr><th>Name</th><th>What it does</th><th>State</th><th>Spec</th></tr></thead>
+      <tbody>
+      <tr><td><code>slack</code></td><td>Slack: a head message per case, a thread for repeats, token rotation.</td>
+        <td><span class="badge-done">built</span></td>
+        <td><a href="https://github.com/sych-sec/sych/blob/main/docs/specs/modules/slack.md">modules/slack.md</a></td></tr>
+      <tr><td><code>webhook</code></td><td>One signed JSON object per message, for any receiver.</td>
+        <td><span class="badge-done">built</span></td>
+        <td><a href="https://github.com/sych-sec/sych/blob/main/docs/specs/modules/webhook.md">modules/webhook.md</a></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>LLM</h2>
+    <div class="tbl"><table class="mods">
+      <thead><tr><th>Name</th><th>What it does</th><th>State</th><th>Spec</th></tr></thead>
+      <tbody>
+      <tr><td><code>anthropic</code></td><td>Claude through the Anthropic API, Vertex AI or Amazon Bedrock.</td>
+        <td><span class="badge-done">built</span></td>
+        <td><a href="https://github.com/sych-sec/sych/blob/main/docs/specs/modules/anthropic.md">modules/anthropic.md</a></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Investigators (read-only tools for the LLM)</h2>
+    <div class="tbl"><table class="mods">
+      <thead><tr><th>Name</th><th>What it does</th><th>State</th><th>Spec</th></tr></thead>
+      <tbody>
+      <tr><td><code>case-history</code></td><td>Other cases with the same address.</td>
+        <td><span class="badge-done">built</span></td>
+        <td><a href="https://github.com/sych-sec/sych/blob/main/docs/specs/core/investigate.md">core/investigate.md</a></td></tr>
+      <tr><td><code>ioc-match</code></td><td>Matches of the subject in the indicator feeds.</td>
+        <td><span class="badge-done">built</span></td>
+        <td><a href="https://github.com/sych-sec/sych/blob/main/docs/specs/core/investigate.md">core/investigate.md</a></td></tr>
+      <tr><td><code>subject-activity</code></td><td>Your own query on one source, for one subject.</td>
+        <td><span class="badge-done">built</span></td>
+        <td><a href="https://github.com/sych-sec/sych/blob/main/docs/specs/core/investigate.md">core/investigate.md</a></td></tr>
+      <tr><td><code>ip-owner</code></td><td>AS number, AS name and country from a local ip2asn file.</td>
+        <td><span class="badge-done">built</span></td>
+        <td><a href="https://github.com/sych-sec/sych/blob/main/docs/specs/modules/ip-owner.md">modules/ip-owner.md</a></td></tr>
+      <tr><td><code>rdap</code></td><td>Network name and abuse contact from the registry.</td>
+        <td><span class="badge-done">built</span></td>
+        <td><a href="https://github.com/sych-sec/sych/blob/main/docs/specs/modules/rdap.md">modules/rdap.md</a></td></tr>
+      <tr><td><code>exec</code></td><td>Your own program: JSON in, JSON out, no shell.</td>
+        <td><span class="badge-done">built</span></td>
+        <td><a href="https://github.com/sych-sec/sych/blob/main/docs/specs/modules/exec.md">modules/exec.md</a></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Feeds</h2>
+    <div class="tbl"><table class="mods">
+      <thead><tr><th>Name</th><th>What it does</th><th>State</th><th>Spec</th></tr></thead>
+      <tbody>
+      <tr><td><code>ioc-feed</code></td><td>A public CSV watchlist of user agents, domains and addresses.</td>
+        <td><span class="badge-done">built</span></td>
+        <td><a href="https://github.com/sych-sec/sych/blob/main/docs/specs/modules/ioc-feed.md">modules/ioc-feed.md</a></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Actions</h2>
+    <div class="tbl"><table class="mods">
+      <thead><tr><th>Name</th><th>What it does</th><th>State</th><th>Spec</th></tr></thead>
+      <tbody>
+      <tr><td><code>cloudflare-access-rule</code></td><td>A Cloudflare access rule with an end time, only through a policy and its guardrails.</td>
+        <td><span class="badge-build">being built</span></td>
+        <td><a href="https://github.com/sych-sec/sych/blob/main/docs/specs/modules/cloudflare-access-rule.md">modules/cloudflare-access-rule.md</a></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>More, when a user asks</h2>
+    <p class="sub">Loki, Elasticsearch or OpenSearch as sources, and AWS WAF IP sets as an action, each when a real user with real data asks.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    sych is open source under the Apache-2.0 licence. It is work in progress: there is no release yet.
+    All names and addresses on this site are examples (<code>example.com</code>, RFC 5737 and RFC 3849 addresses).
+    The Slack and CLI screens are made by the real code from neutral sample data.
+  </div>
+</footer>
+</body>
+</html>
+

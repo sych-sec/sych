@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="sych читає логи вебзастосунків і їхній CDN, групує знахідки в кейси, повідомляє людей і діє лише в межах правил, які ви написали.">
+<title>sych: віртуальний співробітник безпеки для вебзастосунків</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="uk.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg>sych</a>
+    <span class="wip">у розробці</span>
+    <nav aria-label="Сайт">
+      <a href="uk.html" aria-current="page">Про sych</a>
+      <a href="demo.html" lang="en">Demo</a>
+      <a href="modules.html" lang="en">Modules</a>
+      <a href="https://github.com/sych-sec/sych/blob/main/README.uk.md">README</a>
+      <a href="https://github.com/sych-sec/sych">GitHub</a>
+      <a href="index.html" lang="en" hreflang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="wip">у розробці · релізу ще немає</span>
+    <h1>Розумний fail2ban для вебзастосунків.<br>Віртуальний співробітник безпеки.</h1>
+    <p class="lead">sych кожні кілька хвилин читає логи ваших застосунків і дані з CDN. Серед сканерів і справжніх
+      користувачів із проблемами він знаходить рідкісну цілеспрямовану атаку, групує знахідки в кейси й повідомляє
+      команду. LLM пояснює кожен кейс, а рішення ухвалюють правила. Діє sych лише в межах політик, які ви написали.</p>
+    <div class="actions">
+      <a class="btn primary" href="demo.html">Подивитися демо</a>
+      <a class="btn" href="https://github.com/sych-sec/sych">Код на GitHub</a>
+      <a class="btn" href="https://github.com/sych-sec/sych/tree/main/docs/specs">Специфікація</a>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Що він робить</h2>
+    <p class="sub">Один бінарник на Go і один файл SQLite. Кожне джерело, notifier і LLM-провайдер — це модуль.</p>
+    <div class="grid">
+      <div class="card"><h3>Перевірки логів і CDN</h3><p>Декларативні checks для Victoria Logs і Cloudflare, з готовими packs для ingress-nginx, Rails і lograge. Код писати не треба.</p></div>
+      <div class="card"><h3>Кейси, а не алерти</h3><p>Знахідки про одного актора стають одним кейсом. Повтори йдуть у тред, дрібниці — у щогодинний digest.</p></div>
+      <div class="card"><h3>Сліпота — це не тиша</h3><p>Джерело, яке не відповідає або замовкло, — це health-алерт, і його час перевіряється ще раз. Жодне вікно не губиться.</p></div>
+      <div class="card"><h3>LLM, який пояснює</h3><p>Коротка нотатка до кожного кейсу: цілеспрямована атака, сканер чи баг у справжнього користувача, з доказами. LLM ніколи не змінює рівень і нічого не робить сам.</p></div>
+      <div class="card"><h3>Маскування до відправки</h3><p>Токени, паролі, cookies і локальні частини e-mail маскуються, перш ніж текст логів потрапить до LLM.</p></div>
+      <div class="card"><h3>Інструменти лише для читання</h3><p>LLM може подивитися історію кейсів, фіди, власника адреси, реєстр або ваш власний інструмент — тільки для суб'єктів цього кейсу.</p></div>
+      <div class="card"><h3>Дії в межах правил <span class="badge-build">в роботі</span></h3><p>Challenge у Cloudflare на 24 год, лише через політику. За замовчуванням dry-run, ніколи на ваших адресах, кожна дія має кінець.</p></div>
+      <div class="card"><h3>API, web UI, чат-бот <span class="badge-plan">заплановано</span></h3><p>Один сервісний шар для людей, CLI, web UI і AI-агентів, з ролями й журналом аудиту.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Кейс очима вашої команди</h2>
+    <p class="sub">Це справжній вивід sych у Slack, намальований з Block Kit, який він надсилає, на прикладах. Повідомлення англійською, як і в самому інструменті.</p>
+    <div class="split">
+      <div lang="en"><div class="slack">
+  <div class="chan"># security-alerts</div>
+  <div class="sl-msg">
+  <div class="sl-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg></div>
+  <div>
+    <div><span class="sl-who">sych</span><span class="sl-app">APP</span></div>
+    <div class="sl-header">🟠 Warning #9 · app bug, not an attack, medium confidence</div><div class="sl-section"><b>Who:</b> <code class="sl-code">ip 2001:db8::7 · net 2001:db8::/48</code><br><b>When:</b> 2026-11-28 13:10–14:05 UTC (55 min)<br><b>Status:</b> open · 12 findings<br><b>Needs you:</b> yes, a look today · LLM proposes: set status resolved</div><div class="sl-section">LLM: Likely a real client hitting an app bug, not an attacker. One IP retried POST /orders/a1/save and got 500 &#34;session key should be defined&#34; after an earlier 200.</div><div class="sl-section"><pre class="sl-pre">rails-5xx-per-ip  12×  max 8</pre></div><div class="sl-context"><span>tags: app-5xx</span><span>the LLM note is in the thread</span></div>
+  </div>
+</div>
+  <div class="sl-thread">
+    <div class="sl-thread-label">2 replies in the thread</div>
+    <div class="sl-msg">
+  <div class="sl-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg></div>
+  <div>
+    <div><span class="sl-who">sych</span><span class="sl-app">APP</span></div>
+    <div class="sl-section">🟠 <b>#9 LLM note: app bug, not an attack, medium confidence</b></div><div class="sl-section">Likely a real client hitting an app bug, not an attacker. One IP retried POST /orders/a1/save and got 500 &#34;session key should be defined&#34; after an earlier 200.</div><div class="sl-section">The bodies match the app&#39;s own checkout flow, with one order id and no probing of other paths. See https://example.com/docs for the flow.</div><div class="sl-section">🟡 #1 proposed: set status resolved · <code class="sl-code">sych proposals accept --db DB --id 1 --reason TEXT</code></div><div class="sl-section"><b>Evidence</b></div><div class="sl-section">1. GET /orders/a1 renders 200, POST /orders/a1/save returns 200 at 19:06:46, then the same POST returns 500 four times.</div><div class="sl-section">2. Each 500 is the same RuntimeError (session key should be defined). This is an app error, not a probe.</div><div class="sl-section">3. Retries are a few seconds apart on one order, which fits a user who saves again and again.</div><div class="sl-section"><b>Not checked</b></div><div class="sl-section">1. Whether other IPs see the same error.</div><div class="sl-section">2. Whether the 500s went on after 20:05 UTC.</div><div class="sl-section">3. The cause of the missing session key.</div><div class="sl-context"><span>the LLM ran 3 tool calls (469 rows)</span><span>an LLM wrote this from log text: check it before you act</span></div>
+  </div>
+</div><div class="sl-msg">
+  <div class="sl-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg></div>
+  <div>
+    <div><span class="sl-who">sych</span><span class="sl-app">APP</span></div>
+    <div class="sl-section">🟠 <b>#9 is now ack</b></div><div class="sl-section">oncall: status open -&gt; ack: looking at the session-key bug</div>
+  </div>
+</div>
+  </div>
+</div></div>
+      <div class="card">
+        <h3>Що тут сталося</h3>
+        <ul>
+          <li>Check рахував відповіді 5xx на кожну адресу в лозі Rails.</li>
+          <li>Знахідки стали кейсом #9 з рівнем warning.</li>
+          <li>LLM прочитав замасковані рядки логів інструментами лише для читання й написав нотатку: це баг застосунку, а не атака.</li>
+          <li>Він запропонував закрити кейс. Вирішує людина: <code>sych proposals accept</code> або <code>reject</code>.</li>
+          <li>Людина поставила статус ack, і тред показує, хто це зробив і чому.</li>
+        </ul>
+        <p style="margin-top:12px"><a href="demo.html">Усі види повідомлень, CLI і web UI (англійською)</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Як це працює</h2>
+    <p class="sub">Tick кожні кілька хвилин. Tick записує знахідки, кейси й роботу, яку треба зробити, в одній транзакції; повільна робота (LLM, Slack) іде після неї.</p>
+    <div class="diagram card">
+      <svg viewBox="0 0 960 320" role="img" aria-label="Конвеєр sych: джерела дають дані для checks, далі збагачення, кейси й outbox, з якого працюють notifiers і нотатка LLM; health повідомляє, чого не вдалося побачити; дії в роботі">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"></path></marker></defs>
+        <rect class="box" x="10" y="20" width="160" height="80" rx="8"></rect><text class="t" x="24" y="52">Джерела</text><text class="s" x="24" y="76">логи, CDN</text>
+        <rect class="box" x="207" y="20" width="160" height="80" rx="8"></rect><text class="t" x="221" y="52">Checks</text><text class="s" x="221" y="76">кожен tick, packs</text>
+        <rect class="box" x="404" y="20" width="160" height="80" rx="8"></rect><text class="t" x="418" y="52">Збагачення</text><text class="s" x="418" y="76">фіди, сторінки</text>
+        <rect class="box" x="601" y="20" width="160" height="80" rx="8"></rect><text class="t" x="615" y="52">Кейси</text><text class="s" x="615" y="76">групи, рівні, правила</text>
+        <rect class="box" x="798" y="20" width="152" height="80" rx="8"></rect><text class="t" x="812" y="52">Outbox</text><text class="s" x="812" y="76">одна транзакція</text>
+        <path class="arrow" d="M170 60H205"></path><path class="arrow" d="M367 60H402"></path><path class="arrow" d="M564 60H599"></path><path class="arrow" d="M761 60H796"></path>
+        <rect class="box" x="207" y="190" width="160" height="80" rx="8"></rect><text class="t" x="221" y="222">Health</text><text class="s" x="221" y="246">сліпота — не тиша</text>
+        <rect class="box plan" x="404" y="190" width="160" height="80" rx="8"></rect><text class="t" x="418" y="222">Дії</text><text class="p" x="418" y="246">В РОБОТІ: політики</text>
+        <rect class="box" x="601" y="190" width="160" height="80" rx="8"></rect><text class="t" x="615" y="222">Нотатка LLM</text><text class="s" x="615" y="246">маскування, читання</text>
+        <rect class="box" x="798" y="190" width="152" height="80" rx="8"></rect><text class="t" x="812" y="222">Notifiers</text><text class="s" x="812" y="246">Slack, webhook</text>
+        <path class="arrow" d="M287 100V188"></path>
+        <path class="arrow" d="M874 100V188"></path>
+        <path class="arrow" d="M840 100L730 188"></path>
+        <path class="arrow" d="M761 230H796"></path>
+        <path class="arrow plan" d="M650 100L530 188"></path>
+        <path class="arrow" d="M287 270V300H900V272"></path>
+      </svg>
+    </div>
+    <p class="cap">Health-стани теж ідуть у notifiers. Дії читають кейси через політику; LLM ніколи не називає ціль.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Що вже є</h2>
+    <p class="sub">sych будується за письмовою специфікацією. Кожна запланована частина спершу має свою специфікацію або задачу в backlog.</p>
+    <div class="grid">
+      <div class="card"><h3><span class="badge-done">зроблено</span></h3><ul>
+        <li>checks, packs, списки, replay</li><li>кейси, рівні, правила кейсів</li><li>Slack і webhook: треди, digest, щоденне зведення</li>
+        <li>health-стани</li><li>збагачення, фіди індикаторів</li><li>нотатка LLM, інструменти розслідування, маскування</li><li>зашифровані секрети, ротація токена Slack</li></ul></div>
+      <div class="card"><h3><span class="badge-build">в роботі</span></h3><ul>
+        <li>дії й політики: dry-run, approve, auto</li><li>запобіжники, які модулі не можуть обійти</li><li>модуль правил доступу Cloudflare</li></ul></div>
+      <div class="card"><h3><span class="badge-plan">заплановано</span></h3><ul>
+        <li>REST API, користувачі, токени, аудит</li><li>web UI (<a href="web/index.html">клікабельний макет</a>)</li><li>чат-бот у треді кейсу</li>
+        <li>рівні автономії, базові лінії</li><li>реліз: образ і файли для розгортання</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Спробувати</h2>
+    <p class="sub">Потрібен Go 1.26. Релізу ще немає, тож збирайте з коду.</p>
+<pre class="term">go install github.com/sych-sec/sych/cmd/sych@latest
+curl -fsSLO https://raw.githubusercontent.com/sych-sec/sych/main/examples/config.yaml   # змініть джерела й checks
+sych checks test --config config.yaml --check rails-5xx-per-ip --window 60m   # один check, нічого не зберігає
+sych notify test --config config.yaml --notifier slack-main --samples        # усі види повідомлень на прикладах
+sych serve --config config.yaml --db sych.db</pre>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    sych має відкритий код під ліцензією Apache-2.0. Проєкт у розробці: релізу ще немає.
+    Усі назви й адреси на цьому сайті вигадані (<code>example.com</code>, адреси з RFC 5737 і RFC 3849).
+    Екрани Slack і CLI зроблені справжнім кодом на нейтральних прикладах.
+  </div>
+</footer>
+</body>
+</html>
+

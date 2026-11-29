@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="sych watches the logs and the CDN edge of web applications, groups findings into cases, tells people and acts only within the rules you write.">
+<title>sych: a virtual security employee for web apps</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg>sych</a>
+    <span class="wip">work in progress</span>
+    <nav aria-label="Site">
+      <a href="index.html" aria-current="page">About</a>
+      <a href="demo.html">Demo</a>
+      <a href="modules.html">Modules</a>
+      <a href="https://github.com/sych-sec/sych/tree/main/docs">Docs</a>
+      <a href="https://github.com/sych-sec/sych">GitHub</a>
+      <a href="uk.html" lang="uk" hreflang="uk">Українська</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="wip">work in progress · no release yet</span>
+    <h1>A smart fail2ban for web apps.<br>A virtual security employee.</h1>
+    <p class="lead">sych reads your application logs and your CDN edge every few minutes. It finds the rare targeted
+      attack among scanners and real users with problems, groups what it finds into cases and tells your team.
+      An LLM explains each case; the rules decide. It acts only within the policies you write.</p>
+    <div class="actions">
+      <a class="btn primary" href="demo.html">See the demo</a>
+      <a class="btn" href="https://github.com/sych-sec/sych">Code on GitHub</a>
+      <a class="btn" href="https://github.com/sych-sec/sych/tree/main/docs/specs">Read the spec</a>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p class="sub">One Go binary and one SQLite file. Every source, notifier and LLM provider is a module.</p>
+    <div class="grid">
+      <div class="card"><h3>Checks on logs and the edge</h3><p>Declarative checks over Victoria Logs and Cloudflare, with built-in packs for ingress-nginx, Rails and lograge. No code to write.</p></div>
+      <div class="card"><h3>Cases, not alerts</h3><p>Findings about the same actor become one case. Repeats go to a thread, small things go to an hourly digest.</p></div>
+      <div class="card"><h3>Blind is not quiet</h3><p>A source that fails or goes quiet is a health alert, and its time is checked again. No lost windows.</p></div>
+      <div class="card"><h3>An LLM that explains</h3><p>A short note per case: targeted, scanner or a real user's bug, with evidence. The LLM never changes a level or acts.</p></div>
+      <div class="card"><h3>Masked before it leaves</h3><p>Tokens, passwords, cookies and e-mail local parts are masked before any log text reaches an LLM.</p></div>
+      <div class="card"><h3>Read-only investigators</h3><p>The LLM can look up case history, feeds, the address owner, the registry or your own tool, for the case's own subjects only.</p></div>
+      <div class="card"><h3>Actions within rules <span class="badge-build">being built</span></h3><p>A 24 h Cloudflare challenge, only through a policy. Dry-run by default, never on your own addresses, every action ends.</p></div>
+      <div class="card"><h3>API, web UI, chat bot <span class="badge-plan">planned</span></h3><p>One service layer for people, the CLI, the web UI and AI agents, with roles and an audit log.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>A case, as your team sees it</h2>
+    <p class="sub">This is the real Slack output of sych, drawn from the Block Kit it sends, with sample data.</p>
+    <div class="split">
+      <div><div class="slack">
+  <div class="chan"># security-alerts</div>
+  <div class="sl-msg">
+  <div class="sl-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg></div>
+  <div>
+    <div><span class="sl-who">sych</span><span class="sl-app">APP</span></div>
+    <div class="sl-header">🟠 Warning #9 · app bug, not an attack, medium confidence</div><div class="sl-section"><b>Who:</b> <code class="sl-code">ip 2001:db8::7 · net 2001:db8::/48</code><br><b>When:</b> 2026-11-28 13:10–14:05 UTC (55 min)<br><b>Status:</b> open · 12 findings<br><b>Needs you:</b> yes, a look today · LLM proposes: set status resolved</div><div class="sl-section">LLM: Likely a real client hitting an app bug, not an attacker. One IP retried POST /orders/a1/save and got 500 &#34;session key should be defined&#34; after an earlier 200.</div><div class="sl-section"><pre class="sl-pre">rails-5xx-per-ip  12×  max 8</pre></div><div class="sl-context"><span>tags: app-5xx</span><span>the LLM note is in the thread</span></div>
+  </div>
+</div>
+  <div class="sl-thread">
+    <div class="sl-thread-label">2 replies in the thread</div>
+    <div class="sl-msg">
+  <div class="sl-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg></div>
+  <div>
+    <div><span class="sl-who">sych</span><span class="sl-app">APP</span></div>
+    <div class="sl-section">🟠 <b>#9 LLM note: app bug, not an attack, medium confidence</b></div><div class="sl-section">Likely a real client hitting an app bug, not an attacker. One IP retried POST /orders/a1/save and got 500 &#34;session key should be defined&#34; after an earlier 200.</div><div class="sl-section">The bodies match the app&#39;s own checkout flow, with one order id and no probing of other paths. See https://example.com/docs for the flow.</div><div class="sl-section">🟡 #1 proposed: set status resolved · <code class="sl-code">sych proposals accept --db DB --id 1 --reason TEXT</code></div><div class="sl-section"><b>Evidence</b></div><div class="sl-section">1. GET /orders/a1 renders 200, POST /orders/a1/save returns 200 at 19:06:46, then the same POST returns 500 four times.</div><div class="sl-section">2. Each 500 is the same RuntimeError (session key should be defined). This is an app error, not a probe.</div><div class="sl-section">3. Retries are a few seconds apart on one order, which fits a user who saves again and again.</div><div class="sl-section"><b>Not checked</b></div><div class="sl-section">1. Whether other IPs see the same error.</div><div class="sl-section">2. Whether the 500s went on after 20:05 UTC.</div><div class="sl-section">3. The cause of the missing session key.</div><div class="sl-context"><span>the LLM ran 3 tool calls (469 rows)</span><span>an LLM wrote this from log text: check it before you act</span></div>
+  </div>
+</div><div class="sl-msg">
+  <div class="sl-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg></div>
+  <div>
+    <div><span class="sl-who">sych</span><span class="sl-app">APP</span></div>
+    <div class="sl-section">🟠 <b>#9 is now ack</b></div><div class="sl-section">oncall: status open -&gt; ack: looking at the session-key bug</div>
+  </div>
+</div>
+  </div>
+</div></div>
+      <div class="card">
+        <h3>What happened here</h3>
+        <ul>
+          <li>A check counted 5xx answers per address in the Rails log.</li>
+          <li>The findings became case #9, at level warning.</li>
+          <li>The LLM read the masked log lines with read-only tools and wrote a note: an app bug, not an attack.</li>
+          <li>It proposed to resolve the case. A person decides: <code>sych proposals accept</code> or <code>reject</code>.</li>
+          <li>A person set the status to ack, and the thread says who and why.</li>
+        </ul>
+        <p style="margin-top:12px"><a href="demo.html">See every message kind, the CLI and the web UI</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">A tick every few minutes. The tick writes findings, cases and the work to do in one transaction; slow work (LLM, Slack) runs after it.</p>
+    <div class="diagram card">
+      <svg viewBox="0 0 960 320" role="img" aria-label="sych pipeline: sources feed checks, then enrichment, then cases, then the outbox, which drives the notifiers and the LLM note; health reports what could not be seen; actions are planned">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"></path></marker></defs>
+        <rect class="box" x="10" y="20" width="160" height="80" rx="8"></rect><text class="t" x="24" y="52">Sources</text><text class="s" x="24" y="76">logs, CDN edge</text>
+        <rect class="box" x="207" y="20" width="160" height="80" rx="8"></rect><text class="t" x="221" y="52">Checks</text><text class="s" x="221" y="76">each tick, packs, lists</text>
+        <rect class="box" x="404" y="20" width="160" height="80" rx="8"></rect><text class="t" x="418" y="52">Enrich</text><text class="s" x="418" y="76">feeds, page counts</text>
+        <rect class="box" x="601" y="20" width="160" height="80" rx="8"></rect><text class="t" x="615" y="52">Cases</text><text class="s" x="615" y="76">group, level, rules</text>
+        <rect class="box" x="798" y="20" width="152" height="80" rx="8"></rect><text class="t" x="812" y="52">Outbox</text><text class="s" x="812" y="76">one transaction</text>
+        <path class="arrow" d="M170 60H205"></path><path class="arrow" d="M367 60H402"></path><path class="arrow" d="M564 60H599"></path><path class="arrow" d="M761 60H796"></path>
+        <rect class="box" x="207" y="190" width="160" height="80" rx="8"></rect><text class="t" x="221" y="222">Health</text><text class="s" x="221" y="246">blind is not quiet</text>
+        <rect class="box plan" x="404" y="190" width="160" height="80" rx="8"></rect><text class="t" x="418" y="222">Actions</text><text class="p" x="418" y="246">BEING BUILT: policies</text>
+        <rect class="box" x="601" y="190" width="160" height="80" rx="8"></rect><text class="t" x="615" y="222">LLM note</text><text class="s" x="615" y="246">masked, read-only</text>
+        <rect class="box" x="798" y="190" width="152" height="80" rx="8"></rect><text class="t" x="812" y="222">Notifiers</text><text class="s" x="812" y="246">Slack, webhook</text>
+        <path class="arrow" d="M287 100V188"></path>
+        <path class="arrow" d="M874 100V188"></path>
+        <path class="arrow" d="M840 100L730 188"></path>
+        <path class="arrow" d="M761 230H796"></path>
+        <path class="arrow plan" d="M650 100L530 188"></path>
+        <path class="arrow" d="M287 270V300H900V272"></path>
+      </svg>
+    </div>
+    <p class="cap">Health conditions go to the notifiers too. Actions read cases through a policy; the LLM never names a target.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Where it is</h2>
+    <p class="sub">sych is built from a written spec. Each planned part has its spec or backlog item first.</p>
+    <div class="grid">
+      <div class="card"><h3><span class="badge-done">built</span></h3><ul>
+        <li>checks, packs, lists, replay</li><li>cases, levels, case rules</li><li>Slack and webhook: threads, digest, daily summary</li>
+        <li>health conditions</li><li>enrichment, indicator feeds</li><li>LLM note, investigator tools, masking</li><li>encrypted secrets, Slack token rotation</li></ul></div>
+      <div class="card"><h3><span class="badge-build">being built</span></h3><ul>
+        <li>actions and policies: dry-run, approve, auto</li><li>guardrails that modules cannot bypass</li><li>the Cloudflare access rule module</li></ul></div>
+      <div class="card"><h3><span class="badge-plan">planned</span></h3><ul>
+        <li>REST API, users, tokens, audit</li><li>web UI (<a href="web/index.html">clickable mockup</a>)</li><li>a chat bot in the case thread</li>
+        <li>autonomy levels, baselines</li><li>a release: image and deploy files</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2>Try it</h2>
+    <p class="sub">Needs Go 1.26. There is no release yet, so you build from source.</p>
+<pre class="term">go install github.com/sych-sec/sych/cmd/sych@latest
+curl -fsSLO https://raw.githubusercontent.com/sych-sec/sych/main/examples/config.yaml   # edit sources and checks
+sych checks test --config config.yaml --check rails-5xx-per-ip --window 60m   # one check, nothing stored
+sych notify test --config config.yaml --notifier slack-main --samples        # every message kind, sample data
+sych serve --config config.yaml --db sych.db</pre>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    sych is open source under the Apache-2.0 licence. It is work in progress: there is no release yet.
+    All names and addresses on this site are examples (<code>example.com</code>, RFC 5737 and RFC 3849 addresses).
+    The Slack and CLI screens are made by the real code from neutral sample data.
+  </div>
+</footer>
+</body>
+</html>
+

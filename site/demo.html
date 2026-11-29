@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="sych watches the logs and the CDN edge of web applications, groups findings into cases, tells people and acts only within the rules you write.">
+<title>sych demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg>sych</a>
+    <span class="wip">work in progress</span>
+    <nav aria-label="Site">
+      <a href="index.html">About</a>
+      <a href="demo.html" aria-current="page">Demo</a>
+      <a href="modules.html">Modules</a>
+      <a href="https://github.com/sych-sec/sych/tree/main/docs">Docs</a>
+      <a href="https://github.com/sych-sec/sych">GitHub</a>
+      <a href="uk.html" lang="uk" hreflang="uk">Українська</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="wip">work in progress</span>
+    <h1>Demo</h1>
+    <p class="lead">Screens from the real code, with sample data. The Slack messages are what
+      <code>sych notify test --samples</code> sends, drawn from their Block Kit. The CLI output comes from the real
+      binary on a demo database. The web UI is a clickable mockup: it is planned.</p>
+    <div class="actions">
+      <a class="btn" href="#slack">Slack</a>
+      <a class="btn" href="#cli">CLI</a>
+      <a class="btn" href="#web">Web UI</a>
+      <a class="btn" href="#planned">Planned</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="slack">
+  <div class="wrap">
+    <h2>Slack</h2>
+    <p class="sub">One head message per case. New findings, a raised level, a status change and the LLM note go to its thread.
+      Info cases go to an hourly digest. A daily summary says that sych runs; if it does not come, sych is not running.</p>
+    
+      <h3>A critical case, while the LLM is still looking</h3>
+      <div class="slack">
+  <div class="chan"># security-alerts</div>
+  <div class="sl-msg">
+  <div class="sl-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg></div>
+  <div>
+    <div><span class="sl-who">sych</span><span class="sl-app">APP</span></div>
+    <div class="sl-header">🔴 Critical #12 · LLM is looking</div><div class="sl-section"><b>Who:</b> <code class="sl-code">ip 203.0.113.7 · net 203.0.113.0/24</code><br><b>When:</b> 2026-11-28 12:00–13:55 UTC (1 h 55 min)<br><b>Status:</b> open · 84 findings<br><b>Needs you:</b> yes, now</div><div class="sl-section"><pre class="sl-pre">actor-ip              36×  max 3553
+  namespace_name app-production
+rails-payload-marker  25×  max 17
+  payload_markers 169.254.169.254, &lt;script +3
+rails-5xx-per-ip      23×  max 44
+  st 500</pre></div><div class="sl-context"><span>tags: payload-marker, payload-reached-app, app-5xx</span><span>2 more groups not shown</span><span>the LLM note comes in the thread</span></div>
+  </div>
+</div>
+  <div class="sl-thread">
+    <div class="sl-thread-label">2 replies in the thread</div>
+    <div class="sl-msg">
+  <div class="sl-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg></div>
+  <div>
+    <div><span class="sl-who">sych</span><span class="sl-app">APP</span></div>
+    <div class="sl-section">🔴 <b>#12: 48 new findings</b></div><div class="sl-section"><pre class="sl-pre">rails-payload-marker  25×  max 17
+  payload_markers 169.254.169.254, &lt;script +3
+rails-5xx-per-ip      23×  max 44
+  st 500</pre></div>
+  </div>
+</div><div class="sl-msg">
+  <div class="sl-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg></div>
+  <div>
+    <div><span class="sl-who">sych</span><span class="sl-app">APP</span></div>
+    <div class="sl-section">🔴 <b>#12 raised: warning → critical</b><br><b>Now:</b> 84 findings, last 2026-11-28 13:55 UTC<br><b>Needs you:</b> yes, now</div>
+  </div>
+</div>
+  </div>
+</div>
+    
+      <h3>A warning case with its LLM note</h3>
+      <div class="slack">
+  <div class="chan"># security-alerts</div>
+  <div class="sl-msg">
+  <div class="sl-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg></div>
+  <div>
+    <div><span class="sl-who">sych</span><span class="sl-app">APP</span></div>
+    <div class="sl-header">🟠 Warning #9 · app bug, not an attack, medium confidence</div><div class="sl-section"><b>Who:</b> <code class="sl-code">ip 2001:db8::7 · net 2001:db8::/48</code><br><b>When:</b> 2026-11-28 13:10–14:05 UTC (55 min)<br><b>Status:</b> open · 12 findings<br><b>Needs you:</b> yes, a look today · LLM proposes: set status resolved</div><div class="sl-section">LLM: Likely a real client hitting an app bug, not an attacker. One IP retried POST /orders/a1/save and got 500 &#34;session key should be defined&#34; after an earlier 200.</div><div class="sl-section"><pre class="sl-pre">rails-5xx-per-ip  12×  max 8</pre></div><div class="sl-context"><span>tags: app-5xx</span><span>the LLM note is in the thread</span></div>
+  </div>
+</div>
+  <div class="sl-thread">
+    <div class="sl-thread-label">2 replies in the thread</div>
+    <div class="sl-msg">
+  <div class="sl-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg></div>
+  <div>
+    <div><span class="sl-who">sych</span><span class="sl-app">APP</span></div>
+    <div class="sl-section">🟠 <b>#9 LLM note: app bug, not an attack, medium confidence</b></div><div class="sl-section">Likely a real client hitting an app bug, not an attacker. One IP retried POST /orders/a1/save and got 500 &#34;session key should be defined&#34; after an earlier 200.</div><div class="sl-section">The bodies match the app&#39;s own checkout flow, with one order id and no probing of other paths. See https://example.com/docs for the flow.</div><div class="sl-section">🟡 #1 proposed: set status resolved · <code class="sl-code">sych proposals accept --db DB --id 1 --reason TEXT</code></div><div class="sl-section"><b>Evidence</b></div><div class="sl-section">1. GET /orders/a1 renders 200, POST /orders/a1/save returns 200 at 19:06:46, then the same POST returns 500 four times.</div><div class="sl-section">2. Each 500 is the same RuntimeError (session key should be defined). This is an app error, not a probe.</div><div class="sl-section">3. Retries are a few seconds apart on one order, which fits a user who saves again and again.</div><div class="sl-section"><b>Not checked</b></div><div class="sl-section">1. Whether other IPs see the same error.</div><div class="sl-section">2. Whether the 500s went on after 20:05 UTC.</div><div class="sl-section">3. The cause of the missing session key.</div><div class="sl-context"><span>the LLM ran 3 tool calls (469 rows)</span><span>an LLM wrote this from log text: check it before you act</span></div>
+  </div>
+</div><div class="sl-msg">
+  <div class="sl-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg></div>
+  <div>
+    <div><span class="sl-who">sych</span><span class="sl-app">APP</span></div>
+    <div class="sl-section">🟠 <b>#9 is now ack</b></div><div class="sl-section">oncall: status open -&gt; ack: looking at the session-key bug</div>
+  </div>
+</div>
+  </div>
+</div>
+    
+      <h3>Health: a source cannot be read</h3>
+      <div class="slack">
+  <div class="chan"># security-alerts</div>
+  <div class="sl-msg">
+  <div class="sl-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg></div>
+  <div>
+    <div><span class="sl-who">sych</span><span class="sl-app">APP</span><span class="sl-edited">(edited when the condition ended)</span></div>
+    <div class="sl-header">⚠️ health: vl-main: cannot read the source, ended after 37 min</div><div class="sl-section"><b>Since:</b> 2026-11-28 12:00 UTC<br><b>Means:</b> the checks of this source see nothing; a quiet time is not evidence<br><b>Error:</b> <code class="sl-code">query: Post "https://logs.example.com/select/logsql/query": context deadline exceeded</code></div><div class="sl-context"><span>kind source-error</span><span>ended 2026-11-28 12:37 UTC</span></div>
+  </div>
+</div>
+  <div class="sl-thread">
+    <div class="sl-thread-label">1 reply in the thread</div>
+    <div class="sl-msg">
+  <div class="sl-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg></div>
+  <div>
+    <div><span class="sl-who">sych</span><span class="sl-app">APP</span></div>
+    <div class="sl-section">⚠️ <b>health: vl-main works again after 37 min (was: cannot read the source)</b><br><b>Last error:</b> <code class="sl-code">query: Post "https://logs.example.com/select/logsql/query": context deadline exceeded</code></div>
+  </div>
+</div>
+  </div>
+</div>
+    
+      <h3>Health: a message was given up</h3>
+      <div class="slack">
+  <div class="chan"># security-alerts</div>
+  <div class="sl-msg">
+  <div class="sl-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg></div>
+  <div>
+    <div><span class="sl-who">sych</span><span class="sl-app">APP</span></div>
+    <div class="sl-header">⚠️ health: slack-main: a message was given up</div><div class="sl-section"><b>Means:</b> one message never reached this notifier<br><b>What:</b> <code class="sl-code">case_update of case #9 (outbox #11) on slack-main: slack chat.postMessage: channel_not_found</code></div><div class="sl-context"><span>see all: sych outbox list --db DB --dead</span></div>
+  </div>
+</div>
+  
+</div>
+    
+      <h3>The hourly digest of info cases</h3>
+      <div class="slack">
+  <div class="chan"># security-alerts</div>
+  <div class="sl-msg">
+  <div class="sl-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg></div>
+  <div>
+    <div><span class="sl-who">sych</span><span class="sl-app">APP</span></div>
+    <div class="sl-header">🔵 info digest 2026-11-28 18:00–19:00 UTC: 3 cases, 6 findings</div><div class="sl-section"><b>Needs you:</b> no, for reading; these cases post no message of their own</div><div class="sl-section"><pre class="sl-pre">#6  2×  signup  signup email=a@example.com
+#3  2×  signup  signup email=b@example.org</pre></div><div class="sl-context"><span>1 more case not shown: sych cases list</span></div>
+  </div>
+</div>
+  
+</div>
+    
+      <h3>The daily summary, on a quiet day</h3>
+      <div class="slack">
+  <div class="chan"># security-alerts</div>
+  <div class="sl-msg">
+  <div class="sl-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg></div>
+  <div>
+    <div><span class="sl-who">sych</span><span class="sl-app">APP</span></div>
+    <div class="sl-header">🔵 sych 0.4.0 daily summary 2026-11-29: quiet, nothing needs you</div><div class="sl-section"><b>Cases opened:</b> 1 critical · 2 warning · 5 info<br><b>Cases seen:</b> 8 open<br><b>Health:</b> ok<br><b>Last good check run:</b> 2026-11-29 07:55 UTC</div><div class="sl-context"><span>24 h: 2026-11-28 08:00 UTC - 2026-11-29 08:00 UTC</span></div>
+  </div>
+</div>
+  
+</div>
+    
+      <h3>The daily summary, when something needs a look</h3>
+      <div class="slack">
+  <div class="chan"># security-alerts</div>
+  <div class="sl-msg">
+  <div class="sl-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg></div>
+  <div>
+    <div><span class="sl-who">sych</span><span class="sl-app">APP</span></div>
+    <div class="sl-header">⚠️ sych 0.4.0 daily summary 2026-11-29: 2 things need a look</div><div class="sl-section"><b>Needs a look:</b><br>• vl-main: cannot read the source since 2026-11-28 12:00 UTC<br>• given up: outbox #11 case_update of case #9<br>• see the given-up messages: sych outbox list --dead<br><b>Cases opened:</b> 1 critical<br><b>Cases seen:</b> 1 open<br><b>Last good check run:</b> 2026-11-29 08:00 UTC</div><div class="sl-context"><span>24 h: 2026-11-28 08:00 UTC - 2026-11-29 08:00 UTC</span></div>
+  </div>
+</div>
+  
+</div>
+    
+  </div>
+</section>
+
+<section class="block" id="cli">
+  <div class="wrap">
+    <h2>Command line</h2>
+    <p class="sub">Every job is a sub-command. Commands that read log text escape it, so a log line cannot fake output.</p>
+    
+      <h3>Cases</h3>
+      <p class="cap" style="margin-top:0">Findings about one actor are one case.</p>
+      <pre class="term"><span class="cmd">$ sych cases list --db sych.db</span>
+#2 warning ack findings=2 last=2026-11-28T13:35:00Z rails-5xx-per-ip ip=2001:db8::7
+#3 info open findings=1 last=2026-11-28T13:30:00Z signup email=a@example.com
+#1 critical open findings=6 last=2026-11-28T13:30:00Z rails-payload-marker ip=203.0.113.7
+</pre>
+    
+      <h3>One case</h3>
+      <p class="cap" style="margin-top:0">The case with its findings, the LLM note and the comments of people and tools.</p>
+      <pre class="term"><span class="cmd">$ sych cases show --db sych.db --id 2</span>
+case #2 rails-5xx-per-ip ip=2001:db8::7
+status: ack  level: warning  findings: 2
+first: 2026-11-28T13:30:00Z  last: 2026-11-28T13:35:00Z
+keys: ip=2001:db8::7, prefix=2001:db8::/48
+tags: app-5xx
+llm note:
+  note: user-bug, medium confidence
+  summary: Likely a real client hitting an app bug, not an attacker. One address retried POST /orders/a1/save and got 500 after an earlier 200.
+  evidence: The same POST returns 500 four times, a few seconds apart.
+  evidence: No other paths were probed.
+  not checked: Whether other addresses see the same error.
+  proposal: status resolved
+  call: case_history  2026-11-28T12:00:00Z..2026-11-28T13:30:00Z rows=0  
+  call: query vl-main 2026-11-28T13:00:00Z..2026-11-28T13:30:00Z rows=26 &#34;2001:db8::7&#34; &#34;/orders/a1&#34; 
+  model=claude-opus-5-5 input_tokens=18240 output_tokens=912 cache_read_tokens=12800 cache_write_tokens=0
+proposal #1 status: resolved (sych proposals accept --db DB --id 1 --reason TEXT)
+comments:
+  2026-11-28T13:30:00Z system/sych: opened by rails-5xx-per-ip ip=2001:db8::7 value=8
+  2026-11-28T13:31:00Z llm/claude-opus-5-5: user-bug, medium confidence: Likely a real client hitting an app bug, not an attacker. One address retried POST /orders/a1/save and got 500 after an earlier 200. (the LLM ran 2 tool calls, 26 rows)
+  2026-11-28T13:35:00Z system/oncall: status open -&gt; ack: looking at the session-key bug
+  2026-11-28T13:39:00Z user/oncall: the app team has a ticket for it
+</pre>
+    
+      <h3>LLM proposals</h3>
+      <p class="cap" style="margin-top:0">The LLM only proposes; a person accepts or rejects.</p>
+      <pre class="term"><span class="cmd">$ sych proposals list --db sych.db --status all</span>
+1 case=#2 status=open status resolved
+</pre>
+    
+      <h3>Masking</h3>
+      <p class="cap" style="margin-top:0">What the LLM would get from a log line: secrets and e-mail local parts are masked first.</p>
+      <pre class="term"><span class="cmd">$ cat lines.txt
+203.0.113.7 - - &#34;GET /login?password=hunter2&amp;next=/ HTTP/1.1&#34; 200
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.c2lnbmF0dXJl
+POST /api/session {&#34;email&#34;:&#34;jane@example.com&#34;,&#34;token&#34;:&#34;tok_8f2a1c&#34;}
+$ sych mask &lt; lines.txt</span>
+203.0.113.7 - - &#34;GET /login?password=***&amp;next=/ HTTP/1.1&#34; 200
+Authorization: ***
+POST /api/session {&#34;email&#34;:&#34;***@example.com&#34;,&#34;token&#34;:&#34;***&#34;}
+</pre>
+    
+      <h3>Investigator tools</h3>
+      <p class="cap" style="margin-top:0">Read-only tools the LLM may call for one subject of the case.</p>
+      <pre class="term"><span class="cmd">$ sych tools list --config config.yaml</span>
+case_history investigator=history kinds=all external=false policy=yes
+ioc_match investigator=iocs kinds=ip,prefix,domain external=false policy=yes
+subject_activity investigator=activity kinds=ip,prefix external=false policy=no
+edge_activity investigator=edge kinds=ip external=false policy=no
+ip_owner investigator=owner kinds=ip,prefix external=false policy=no
+rdap investigator=registry kinds=ip,prefix external=true policy=no
+asset_lookup investigator=lookup kinds=ip external=false policy=no
+</pre>
+    
+      <h3>Built-in packs</h3>
+      <p class="cap" style="margin-top:0">Checks for a kind of log or edge, shipped in the binary.</p>
+      <pre class="term tall"><span class="cmd">$ sych packs list</span>
+pack cloudflare kind=cloudflare: Cloudflare edge (GraphQL Analytics): firewall actions, edge status bands, managed-rule attacks, counted per bucket.
+  param edge_exclude default=&#34;[]&#34;: local exclude entries for the edge status checks, such as [{edgeResponseStatus: &#39;^504$&#39;, clientRequestHTTPHost: &#39;^example\.com$&#39;}]
+  param edge_filter default=&#34;{}&#34;: a Cloudflare filter object added with AND to the three edge status checks, such as {clientRequestHTTPHost_notlike: &#34;stage-%&#34;}
+  param limit default=&#34;2000&#34;: groups per zone and request; a full answer is split, down to 5-minute parts
+  check cf-firewall-action info [cf-blocked]
+  check cf-edge-5xx warning [edge-5xx]
+  check cf-edge-400 warning [edge-400]
+  check cf-edge-4xx info [edge-4xx]
+  check cf-managed-attack info [cf-managed-attack]
+pack ingress-nginx kind=victorialogs: Access log of the Kubernetes ingress-nginx controller, default log format (no Host field; the upstream names the site).
+  param login_fail_status default=&#34;^(401|403)$&#34;: RE2 regexp on the status of a failed login
+  param login_paths default=&#34;(?i)^/(login|signin|sign_in|session|sessions|users/sign_in|users/password|wp-login\\.php|oauth/token|api/(v[0-9]&#43;/)?(auth|login|session|token)s?)/?$&#34;: RE2 regexp on the path (without the query string) of a login request, for the login-fail checks
+  param noise default=&#34;&#34;: LogsQL words added to the payload-marker check to drop known noise, such as -&#34;/healthz&#34;
+  param probe_paths default=&#34;(?i)^/(login|signin|sign_in|session|sessions|users/sign_in|users/password|admin|administrator|wp-login\\.php|wp-admin|phpmyadmin|oauth/token|api/(v[0-9]&#43;/)?(auth|login|session|token)s?)/?$&#34;: RE2 regexp on the path of a login or admin path, for the rotating-probe check
+  param scope (required): LogsQL filter that selects the controller&#39;s access lines, such as kubernetes.pod_namespace:ingress-nginx
+  check ingress-payload-marker warning [payload-marker]
+  check ingress-oast-marker warning [oast-marker]
+  check ingress-login-fail-per-ip warning [login-fail]
+  check ingress-login-fail-total warning [login-fail-total]
+  check ingress-rotating-probe warning [rotating-probe]
+  check ingress-ua-family-burst warning [ua-family-burst]
+  check ingress-agent-page-reader info [agent-page-reader]
+  check ingress-ioc-ua-high warning [ioc-ua-high] (off by default)
+  check ingress-ioc-ua info [ioc-ua] (off by default)
+pack lograge kind=victorialogs: Rails with lograge (one key=value line per request) and log_tags [:request_id, :remote_ip].
+  param ip_regexp default=&#34;\\] \\[(?P&lt;ip&gt;[0-9a-fA-F:.]&#43;)\\] &#34;: RE2 regexp with a group ip that reads the client address, such as &#39;remote_ip=(?P&lt;ip&gt;[0-9a-fA-F:.]&#43;)&#39;
+  param noise default=&#34;&#34;: LogsQL words added to the payload-marker check to drop known noise
+  param scope (required): LogsQL filter that selects the app&#39;s log lines
+  check lograge-payload-marker warning [payload-marker]
+  check lograge-oast-marker warning [oast-marker]
+  check lograge-5xx-per-ip-path warning [app-5xx]
+  check lograge-400-per-ip warning [app-400]
+pack rails kind=victorialogs: Rails default request log with log_tags [:request_id, :remote_ip] (Started, Parameters, Completed lines).
+  param ip_regexp default=&#34;\\] \\[(?P&lt;ip&gt;[0-9a-fA-F:.]&#43;)\\] &#34;: RE2 regexp with a group ip that reads the client address of a line; a line where it finds none has no subject (kind none)
+  param login_paths default=&#34;(?i)^/(login|signin|sign_in|session|sessions|users/sign_in|users/password)(/|\\?|$)&#34;: RE2 regexp on the path of a Started POST line (with its query string) of a login or password request
+  param noise default=&#34;&#34;: LogsQL words added to the payload-marker check to drop known noise
+  param scope (required): LogsQL filter that selects the app&#39;s log lines, such as kubernetes.container_name:web
+  check rails-payload-marker warning [payload-marker]
+  check rails-oast-marker warning [oast-marker]
+  check rails-5xx-per-ip warning [app-5xx]
+  check rails-400-per-ip warning [app-400]
+  check rails-login-burst-per-ip warning [login-burst]
+</pre>
+    
+  </div>
+</section>
+
+<section class="block" id="web">
+  <div class="wrap">
+    <h2>Web UI <span class="badge-plan">planned</span></h2>
+    <p class="sub">A design mockup of the planned web UI: Go templates and htmx, embedded in the binary, over the same service
+      layer as the API. The pages are static with demo data; you can click through them.</p>
+    <div class="shots">
+      <a href="web/index.html">Overview<span>Sources, the last good tick, what needs you.</span></a><a href="web/cases.html">Cases<span>Filter cases by level, status and subject.</span></a><a href="web/case.html">Case #41<span>Timeline, findings, the LLM note, actions.</span></a><a href="web/review.html">Review an action<span>Approve or reject, with a reason.</span></a><a href="web/proposals.html">Proposals<span>What the LLM proposed, waiting for a person.</span></a><a href="web/actions.html">Live actions<span>Rules sych made, with their end.</span></a><a href="web/actions-history.html">Action history<span>Every action and how it ended.</span></a><a href="web/findings.html">Findings<span>Raw findings, log text shown as text.</span></a><a href="web/health.html">Health<span>Blind and failing sources and checks.</span></a><a href="web/config.html">Config<span>The running config, read only.</span></a><a href="web/users.html">Users<span>Local users and roles.</span></a><a href="web/tokens.html">Tokens<span>API tokens, shown once.</span></a><a href="web/audit.html">Audit<span>Who changed what, and why.</span></a><a href="web/login.html">Login<span>Login and access errors.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="planned">
+  <div class="wrap">
+    <h2>Planned in Slack</h2>
+    <p class="sub">Actions are being built. A policy runs in dry-run first: the head says what sych would do, and nothing changes.
+      This message is drawn by the real Slack renderer; the action itself is sample data.</p>
+    <h3>A case head with a dry-run action <span class="badge-build">being built</span></h3>
+    <div class="slack">
+  <div class="chan"># security-alerts</div>
+  <div class="sl-msg">
+  <div class="sl-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg></div>
+  <div>
+    <div><span class="sl-who">sych</span><span class="sl-app">APP</span></div>
+    <div class="sl-header">🔴 Critical #12 · LLM is looking</div><div class="sl-section"><b>Who:</b> <code class="sl-code">ip 203.0.113.7 · net 203.0.113.0/24</code><br><b>When:</b> 2026-11-28 12:00–13:55 UTC (1 h 55 min)<br><b>Status:</b> open · 84 findings<br><b>Needs you:</b> yes, now</div><div class="sl-section">❔ #7 dry-run: would set managed_challenge on ip 203.0.113.7 for 24 h <code class="sl-code">policy targeted-challenge</code></div><div class="sl-section"><pre class="sl-pre">actor-ip              36×  max 3553
+  namespace_name app-production
+rails-payload-marker  25×  max 17
+  payload_markers 169.254.169.254, &lt;script +3
+rails-5xx-per-ip      23×  max 44
+  st 500</pre></div><div class="sl-context"><span>tags: payload-marker, payload-reached-app, app-5xx</span><span>2 more groups not shown</span><span>the LLM note comes in the thread</span></div>
+  </div>
+</div>
+  
+</div>
+    <h3>A chat bot in the case thread <span class="badge-plan">planned</span></h3>
+    <div class="card"><p>People ask in the thread, for example "what else did this address do?". An LLM agent answers with the same
+      read-only tools as the investigator, and acts only with the role of the person who asks.</p></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    sych is open source under the Apache-2.0 licence. It is work in progress: there is no release yet.
+    All names and addresses on this site are examples (<code>example.com</code>, RFC 5737 and RFC 3849 addresses).
+    The Slack and CLI screens are made by the real code from neutral sample data.
+  </div>
+</footer>
+</body>
+</html>
+

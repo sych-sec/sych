@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>sych login and access errors (design mockup)</title>
+<style>
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.sy{--bg:#0f1115;--nav:#13161c;--card:#171a21;--raised:#1f2430;--line:#262b36;--line2:#3a4150;--line3:#5b6476;--inset:#0b0d11;--text:#e6e8ec;--text2:#c9ced8;--muted:#9aa3b2;--strong:#ffffff;--link:#8ab4ff;--linkh:#c3d6ff;--accent:#2f5fd0;--on-accent:#ffffff;--crit-bg:#3b1416;--crit:#fca5a5;--warn-bg:#3a2a0a;--warn:#fcd34d;--info-bg:#13233d;--info:#93c5fd;--ok:#86efac;--mod-bg:#12302a;--llm-bg:#2b1d3d;--llm:#d8b4fe;--pass-bg:#0f2a1c;--pass-line:#166534;--pass:#bbf7d0;--err-bg:#2a1215;--err-line:#7f1d1d;--err:#fecaca;--attn-bg:#2a200a;--attn-line:#78350f;--attn:#fde68a;--bad-line:#f87171;--pre:#d6dae2;background:var(--bg);color:var(--text);min-height:100vh}
+.sy.light{--bg:#f5f6f8;--nav:#eceef2;--card:#ffffff;--raised:#e9edf3;--line:#dbe0e7;--line2:#c3c9d3;--line3:#8b94a3;--inset:#f7f8fa;--text:#1a1d23;--text2:#353b47;--muted:#5a6371;--strong:#0b0d11;--link:#1d4fd8;--linkh:#1e3a8a;--crit-bg:#fde7e7;--crit:#9b1c1c;--warn-bg:#fcf1d4;--warn:#7a4500;--info-bg:#e2ecfd;--info:#1e429f;--ok:#166534;--mod-bg:#dcf5e6;--llm-bg:#f1e6fd;--llm:#6b21a8;--pass-bg:#e7f6ec;--pass-line:#8fcfa5;--pass:#14532d;--err-bg:#fdeaea;--err-line:#eea4a4;--err:#7f1d1d;--attn-bg:#fdf5df;--attn-line:#e3c06d;--attn:#5f3d00;--bad-line:#dc2626;--pre:#1a1d23}
+.sy a{color:var(--link)}.sy a:hover{color:var(--linkh)}
+.logo{stroke:var(--link)}
+.wrap{display:flex;flex-wrap:wrap;min-height:100vh}
+.nav{flex:1 1 200px;background:var(--nav);border-right:1px solid var(--line);padding:20px 14px;box-sizing:border-box}
+.nav h2{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:20px 10px 6px;font-weight:600}
+.sy .nav a{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:6px;border:1px solid transparent;color:var(--text2);text-decoration:none}
+.sy .nav a.on{background:var(--raised);border-color:var(--line2);color:var(--strong)}
+.nav svg{flex:none}.nav .n{margin-left:auto;color:var(--muted);font-size:12px}.nav .n.bad{color:var(--crit)}
+.main{flex:999 1 560px;min-width:0;padding:24px 32px 48px;box-sizing:border-box}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+.card.roomy{padding:28px}.card.needs{border-color:var(--attn-line)}
+.card h2{margin:0 0 10px;font-size:16px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--raised);vertical-align:top}
+.lv{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.critical{background:var(--crit-bg);color:var(--crit)}.warning{background:var(--warn-bg);color:var(--warn)}.info{background:var(--info-bg);color:var(--info)}
+.tag{display:inline-block;padding:1px 8px;border-radius:4px;background:var(--raised);color:var(--text2);font-size:12px}
+.muted{color:var(--muted)}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--inset);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:6px 0 0;color:var(--pre)}
+.sy .btn{display:inline-flex;align-items:center;justify-content:center;padding:0 16px;min-height:44px;border-radius:6px;border:1px solid var(--line2);background:var(--raised);color:var(--text);font:inherit;text-decoration:none;box-sizing:border-box}
+.sy .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+input,select,textarea{background:var(--inset);border:1px solid var(--line2);border-radius:6px;color:var(--text);font:inherit;padding:8px 10px;min-height:44px;box-sizing:border-box}
+input.err{border-color:var(--bad-line)}.fielderr{color:var(--crit);font-size:12px}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;margin:0}
+dt{color:var(--muted);font-size:12px;padding-top:2px}dd{margin:0}
+.sy .chip{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:6px;border:1px solid var(--line2);color:var(--text2);text-decoration:none;font-size:13px}
+.sy .chip.on{background:var(--raised);color:var(--strong);border-color:var(--line3)}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--raised)}
+.kind{display:inline-block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:1px 6px;border-radius:4px}
+.k-system{background:var(--raised);color:var(--text2)}.k-module{background:var(--mod-bg);color:var(--ok)}.k-llm{background:var(--llm-bg);color:var(--llm)}.k-user{background:var(--info-bg);color:var(--info)}
+.ok{color:var(--ok)}.bad{color:var(--crit)}.warn{color:var(--warn)}
+.cap{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin:0 0 12px}
+.pass{display:flex;gap:10px;align-items:flex-start;background:var(--pass-bg);border:1px solid var(--pass-line);border-radius:8px;padding:12px 14px;color:var(--pass)}
+.refuse{display:flex;gap:10px;align-items:flex-start;background:var(--err-bg);border:1px solid var(--err-line);border-radius:8px;padding:12px 14px;color:var(--err)}
+.alert-err{background:var(--err-bg);border:1px solid var(--err-line);border-radius:8px;padding:10px 12px;color:var(--err)}
+.conflict,.slow{background:var(--attn-bg);border:1px solid var(--attn-line);border-radius:8px;padding:12px 14px;color:var(--attn)}
+.code{font-size:44px;font-weight:700;letter-spacing:-.02em;margin:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px;border:0;margin:0;padding:0}.seg legend{font-size:12px;color:var(--muted);margin-bottom:6px;padding:0}
+.seg label{flex-direction:row;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line2);border-radius:6px;color:var(--text2);font-size:13px;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.seg label.cur{background:var(--raised);border-color:var(--line3);color:var(--strong);font-weight:600}
+.tag.t-crit{background:var(--crit-bg);color:var(--crit)}.tag.t-ok{background:var(--mod-bg);color:var(--ok)}
+@media (prefers-color-scheme: light){.sy{--bg:#f5f6f8;--nav:#eceef2;--card:#ffffff;--raised:#e9edf3;--line:#dbe0e7;--line2:#c3c9d3;--line3:#8b94a3;--inset:#f7f8fa;--text:#1a1d23;--text2:#353b47;--muted:#5a6371;--strong:#0b0d11;--link:#1d4fd8;--linkh:#1e3a8a;--crit-bg:#fde7e7;--crit:#9b1c1c;--warn-bg:#fcf1d4;--warn:#7a4500;--info-bg:#e2ecfd;--info:#1e429f;--ok:#166534;--mod-bg:#dcf5e6;--llm-bg:#f1e6fd;--llm:#6b21a8;--pass-bg:#e7f6ec;--pass-line:#8fcfa5;--pass:#14532d;--err-bg:#fdeaea;--err-line:#eea4a4;--err:#7f1d1d;--attn-bg:#fdf5df;--attn-line:#e3c06d;--attn:#5f3d00;--bad-line:#dc2626;--pre:#1a1d23}}
+
+.demo-bar{position:sticky;top:0;z-index:10;background:#1b2a4a;color:#e6ecf8;font:13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;border-bottom:1px solid #2f4370}
+.demo-bar strong{background:#f5c451;color:#1a1300;border-radius:4px;padding:1px 7px;font-size:12px}
+.demo-bar a{color:#c9d8ff}.demo-bar a[aria-current]{color:#fff;font-weight:600;text-decoration:none}
+.demo-bar nav{display:flex;flex-wrap:wrap;gap:4px 10px}
+</style>
+</head>
+<body>
+<div class="demo-bar"><strong>Planned</strong><span>Web UI design mockup: static pages, demo data, forms do nothing.</span><a href="../demo.html">Back to the demo</a><nav aria-label="Mockup pages"><a href="index.html">Overview</a> <a href="cases.html">Cases</a> <a href="case.html">Case #41</a> <a href="review.html">Review an action</a> <a href="proposals.html">Proposals</a> <a href="actions.html">Live actions</a> <a href="actions-history.html">Action history</a> <a href="findings.html">Findings</a> <a href="health.html">Health</a> <a href="config.html">Config</a> <a href="users.html">Users</a> <a href="tokens.html">Tokens</a> <a href="audit.html">Audit</a> <a href="login.html" aria-current="page">Login</a></nav></div>
+<div class="sy">
+<main style="max-width: 1240px; margin: 0 auto; padding: 32px; box-sizing: border-box">
+  <h1 style="margin: 0 0 24px; font-size: 24px; font-weight: 650">Login and access errors</h1>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start">
+
+    <section class="card roomy" aria-labelledby="l1">
+      <p class="cap">/login, wrong password</p>
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 18px">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" class="logo" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="10" r="4"></circle><circle cx="16" cy="10" r="4"></circle><path d="M12 14v5M6 4l2 2M18 4l-2 2"></path></svg>
+        <h2 id="l1" style="margin: 0; font-size: 20px">Log in to sych</h2>
+      </div>
+      <form style="display: flex; flex-direction: column; gap: 14px">
+        <div class="alert-err" role="alert">Wrong login or password.</div>
+        <label>Login<input type="text" value="alice" autocomplete="username"></label>
+        <label>Password<input type="password" autocomplete="current-password"></label>
+        <button class="btn primary" type="submit">Log in</button>
+      </form>
+      <p class="muted" style="margin: 16px 0 0; font-size: 12px">No account? An admin makes one with <span class="mono">sych users add</span>.</p>
+    </section>
+
+    <section class="card roomy" aria-labelledby="l2">
+      <p class="cap">/login, too many attempts (429)</p>
+      <h2 id="l2" style="margin: 0 0 18px; font-size: 20px">Log in to sych</h2>
+      <form style="display: flex; flex-direction: column; gap: 14px">
+        <div class="slow" role="alert">Too many attempts; try again later.</div>
+        <label>Login<input type="text" value="alice" autocomplete="username"></label>
+        <label>Password<input type="password" autocomplete="current-password"></label>
+        <button class="btn primary" type="submit">Log in</button>
+      </form>
+    </section>
+
+    <div style="display: flex; flex-direction: column; gap: 24px">
+      <section class="card roomy" aria-labelledby="l3">
+        <p class="cap">403, role too low</p>
+        <p class="code" id="l3">403</p>
+        <p style="margin: 6px 0 4px; font-size: 16px">This page needs role <strong>operator</strong>.</p>
+        <p class="muted" style="margin: 0 0 16px">You are <span class="mono">user:carol</span> with role viewer. Ask an admin to change your role.</p>
+        <a class="btn" href="index.html">Back to the overview</a>
+      </section>
+      <section class="card roomy" aria-labelledby="l4">
+        <p class="cap">403, proxy login is not a user</p>
+        <p class="code" id="l4">403</p>
+        <p style="margin: 6px 0 4px; font-size: 16px">Your login is not a sych user; ask an admin.</p>
+        <p class="muted" style="margin: 0">The proxy says you are <span class="mono">dave@example.com</span>. An admin adds you with <span class="mono">sych users add --proxy-only</span>.</p>
+      </section>
+    </div>
+
+  </div>
+</main>
+</div>
+</body>
+</html>
