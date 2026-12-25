@@ -7,8 +7,8 @@
 <title>sych case 41 (design mockup)</title>
 <style>
 body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.sy{--bg:#0f1115;--nav:#13161c;--card:#171a21;--raised:#1f2430;--line:#262b36;--line2:#3a4150;--line3:#5b6476;--inset:#0b0d11;--text:#e6e8ec;--text2:#c9ced8;--muted:#9aa3b2;--strong:#ffffff;--link:#8ab4ff;--linkh:#c3d6ff;--accent:#2f5fd0;--on-accent:#ffffff;--crit-bg:#3b1416;--crit:#fca5a5;--warn-bg:#3a2a0a;--warn:#fcd34d;--info-bg:#13233d;--info:#93c5fd;--ok:#86efac;--mod-bg:#12302a;--llm-bg:#2b1d3d;--llm:#d8b4fe;--pass-bg:#0f2a1c;--pass-line:#166534;--pass:#bbf7d0;--err-bg:#2a1215;--err-line:#7f1d1d;--err:#fecaca;--attn-bg:#2a200a;--attn-line:#78350f;--attn:#fde68a;--bad-line:#f87171;--pre:#d6dae2;background:var(--bg);color:var(--text);min-height:100vh}
-.sy.light{--bg:#f5f6f8;--nav:#eceef2;--card:#ffffff;--raised:#e9edf3;--line:#dbe0e7;--line2:#c3c9d3;--line3:#8b94a3;--inset:#f7f8fa;--text:#1a1d23;--text2:#353b47;--muted:#5a6371;--strong:#0b0d11;--link:#1d4fd8;--linkh:#1e3a8a;--crit-bg:#fde7e7;--crit:#9b1c1c;--warn-bg:#fcf1d4;--warn:#7a4500;--info-bg:#e2ecfd;--info:#1e429f;--ok:#166534;--mod-bg:#dcf5e6;--llm-bg:#f1e6fd;--llm:#6b21a8;--pass-bg:#e7f6ec;--pass-line:#8fcfa5;--pass:#14532d;--err-bg:#fdeaea;--err-line:#eea4a4;--err:#7f1d1d;--attn-bg:#fdf5df;--attn-line:#e3c06d;--attn:#5f3d00;--bad-line:#dc2626;--pre:#1a1d23}
+.sy{--bg:#0f1115;--tip-bg:#1f2430;--tip-fg:#e6e8ec;--nav:#13161c;--card:#171a21;--raised:#1f2430;--line:#262b36;--line2:#3a4150;--line3:#5b6476;--inset:#0b0d11;--text:#e6e8ec;--text2:#c9ced8;--muted:#9aa3b2;--strong:#ffffff;--link:#8ab4ff;--linkh:#c3d6ff;--accent:#2f5fd0;--on-accent:#ffffff;--crit-bg:#3b1416;--crit:#fca5a5;--warn-bg:#3a2a0a;--warn:#fcd34d;--info-bg:#13233d;--info:#93c5fd;--ok:#86efac;--mod-bg:#12302a;--llm-bg:#2b1d3d;--llm:#d8b4fe;--pass-bg:#0f2a1c;--pass-line:#166534;--pass:#bbf7d0;--err-bg:#2a1215;--err-line:#7f1d1d;--err:#fecaca;--attn-bg:#2a200a;--attn-line:#78350f;--attn:#fde68a;--bad-line:#f87171;--pre:#d6dae2;background:var(--bg);color:var(--text);min-height:100vh}
+.sy.light{--bg:#f5f6f8;--tip-bg:#fff;--tip-fg:#1a1d23;--nav:#eceef2;--card:#ffffff;--raised:#e9edf3;--line:#dbe0e7;--line2:#c3c9d3;--line3:#8b94a3;--inset:#f7f8fa;--text:#1a1d23;--text2:#353b47;--muted:#5a6371;--strong:#0b0d11;--link:#1d4fd8;--linkh:#1e3a8a;--crit-bg:#fde7e7;--crit:#9b1c1c;--warn-bg:#fcf1d4;--warn:#7a4500;--info-bg:#e2ecfd;--info:#1e429f;--ok:#166534;--mod-bg:#dcf5e6;--llm-bg:#f1e6fd;--llm:#6b21a8;--pass-bg:#e7f6ec;--pass-line:#8fcfa5;--pass:#14532d;--err-bg:#fdeaea;--err-line:#eea4a4;--err:#7f1d1d;--attn-bg:#fdf5df;--attn-line:#e3c06d;--attn:#5f3d00;--bad-line:#dc2626;--pre:#1a1d23}
 .sy a{color:var(--link)}.sy a:hover{color:var(--linkh)}
 .logo{stroke:var(--link)}
 .wrap{display:flex;flex-wrap:wrap;min-height:100vh}
@@ -57,16 +57,97 @@ dt{color:var(--muted);font-size:12px;padding-top:2px}dd{margin:0}
 .pager{display:flex;align-items:center;gap:8px}.sy .pager .btn{gap:6px;padding:0 12px}.sy .btn.off{opacity:.45;cursor:default}
 .kbd{display:inline-block;min-width:18px;text-align:center;padding:0 4px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:4px;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--text2)}
 .tag.t-crit{background:var(--crit-bg);color:var(--crit)}.tag.t-ok{background:var(--mod-bg);color:var(--ok)}
-@media (prefers-color-scheme: light){.sy{--bg:#f5f6f8;--nav:#eceef2;--card:#ffffff;--raised:#e9edf3;--line:#dbe0e7;--line2:#c3c9d3;--line3:#8b94a3;--inset:#f7f8fa;--text:#1a1d23;--text2:#353b47;--muted:#5a6371;--strong:#0b0d11;--link:#1d4fd8;--linkh:#1e3a8a;--crit-bg:#fde7e7;--crit:#9b1c1c;--warn-bg:#fcf1d4;--warn:#7a4500;--info-bg:#e2ecfd;--info:#1e429f;--ok:#166534;--mod-bg:#dcf5e6;--llm-bg:#f1e6fd;--llm:#6b21a8;--pass-bg:#e7f6ec;--pass-line:#8fcfa5;--pass:#14532d;--err-bg:#fdeaea;--err-line:#eea4a4;--err:#7f1d1d;--attn-bg:#fdf5df;--attn-line:#e3c06d;--attn:#5f3d00;--bad-line:#dc2626;--pre:#1a1d23}}
+@media (prefers-color-scheme: light){.sy{--bg:#f5f6f8;--tip-bg:#fff;--tip-fg:#1a1d23;--nav:#eceef2;--card:#ffffff;--raised:#e9edf3;--line:#dbe0e7;--line2:#c3c9d3;--line3:#8b94a3;--inset:#f7f8fa;--text:#1a1d23;--text2:#353b47;--muted:#5a6371;--strong:#0b0d11;--link:#1d4fd8;--linkh:#1e3a8a;--crit-bg:#fde7e7;--crit:#9b1c1c;--warn-bg:#fcf1d4;--warn:#7a4500;--info-bg:#e2ecfd;--info:#1e429f;--ok:#166534;--mod-bg:#dcf5e6;--llm-bg:#f1e6fd;--llm:#6b21a8;--pass-bg:#e7f6ec;--pass-line:#8fcfa5;--pass:#14532d;--err-bg:#fdeaea;--err-line:#eea4a4;--err:#7f1d1d;--attn-bg:#fdf5df;--attn-line:#e3c06d;--attn:#5f3d00;--bad-line:#dc2626;--pre:#1a1d23}}
 
 .demo-bar{position:sticky;top:0;z-index:10;background:#1b2a4a;color:#e6ecf8;font:13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;border-bottom:1px solid #2f4370}
 .demo-bar strong{background:#f5c451;color:#1a1300;border-radius:4px;padding:1px 7px;font-size:12px}
 .demo-bar a{color:#c9d8ff}.demo-bar a[aria-current]{color:#fff;font-weight:600;text-decoration:none}
 .demo-bar nav{display:flex;flex-wrap:wrap;gap:4px 10px}
+.sy .chart-card h2{font-size:14px}
+.sy .chart-scroll{overflow-x:auto}
+.sy .chart-scroll>svg{display:block;width:100%;min-width:680px;height:auto}
+.sy .cplot{display:flex;min-width:680px}
+.sy .cplot>svg{display:block;overflow:visible}
+.sy .cplot>.cl{flex:none}
+.sy .cplot>.cp{flex:1 1 0;min-width:0;margin-right:14px}
+.sy .cp svg.pin{overflow:visible}
+.sy .cp svg.uv{overflow:hidden}
+.sy .usual{vector-effect:non-scaling-stroke}
+.sy .chart-card .chips{margin-bottom:8px}
+.sy .chart-scroll text.tick{font-size:10px}
+.sy .chart-legend{margin:8px 0 0;font-size:12px}
+.sy .chart-scroll text{fill:var(--muted);font-size:11px}
+.sy .chart-scroll text.lab{fill:var(--text2);font-size:12px}
+.sy .chart-scroll .grid{stroke:var(--line);stroke-width:1}
+.sy .chart-scroll .base{stroke:var(--line2);stroke-width:1}
+.sy .chart-scroll a:hover .bar{opacity:.8}
+.sy .b-info{fill:var(--info)}
+.sy .b-warning{fill:var(--warn)}
+.sy .b-critical{fill:var(--crit)}
+.sy .usual{fill:none;stroke:var(--text);stroke-width:1.5;stroke-dasharray:4 3;opacity:.75}
+.sy .join{fill:var(--link);stroke:var(--card);stroke-width:1}
+.sy .mk line{stroke:var(--line3);stroke-width:1}
+.sy .mk text{fill:var(--text2);font-size:11px}
+.sy .mk-ep line{stroke:var(--attn)}
+.sy .mk-ep text{fill:var(--attn)}
+.sy .hit{fill:transparent}
+.sy .open{stroke:var(--card);stroke-width:1}
+.sy .hm-empty{fill:var(--raised);opacity:.5}
+.sy .hm-1{fill-opacity:.25}
+.sy .hm-2{fill-opacity:.45}
+.sy .hm-3{fill-opacity:.7}
+.sy .hm-4{fill-opacity:1}
+.sy .chart-sum{margin:0 0 6px;font-size:12.5px;color:var(--text2)}
+.sy .chart-scroll text.lane-h{font-size:10px;letter-spacing:.08em;fill:var(--muted)}
+.sy .lane-act .ab{fill-opacity:.35}
+.sy .am-block{fill:var(--crit);background:var(--crit)}
+.sy .am-challenge{fill:var(--warn);background:var(--warn)}
+.sy .am-other{fill:var(--link);background:var(--link)}
+.sy .ab-fade{fill:var(--card);opacity:.65}
+.sy .chart-scroll text.abt{fill:var(--text2);font-size:10.5px}
+.sy .chart-scroll text.abt-on{fill:var(--muted)}
+.sy .evl{stroke:var(--line3);stroke-width:1;stroke-dasharray:2 3}
+.sy .evl-ep{stroke:var(--attn);stroke-dasharray:none}
+.sy .evc{fill:var(--card);stroke:var(--line3);stroke-width:1.2}
+.sy .chart-scroll text.evi{font-size:9px;fill:var(--text2)}
+.sy .chart-scroll text.evt{fill:var(--text2);font-size:11px}
+.sy .lev .evc{stroke:var(--line3)}
+.sy .ev-op .evc{stroke:var(--info)}
+.sy .ev-st .evc{stroke:var(--line3)}
+.sy .ev-re .evc{stroke:var(--link)}
+.sy .ev-ack .evc{stroke:var(--ok)}
+.sy .chart-scroll .ev-ack text.evi{fill:var(--ok)}
+.sy .ev-ep .evc{stroke:var(--attn)}
+.sy .chart-scroll .ev-ep text.evi,.sy .chart-scroll .ev-ep text.evt{fill:var(--attn)}
+.sy .chart-scroll text.pk{font-size:10px;fill:var(--text2)}
+.sy .qfold{fill:var(--inset);stroke:var(--line);stroke-dasharray:3 3}
+.sy .chart-scroll text.qfold-t{font-size:10px;fill:var(--muted)}
+.sy .ep-tint{fill:var(--raised);opacity:.45}
+.sy .chart-scroll text.ep-l{font-size:10px;fill:var(--muted)}
+.sy .cb{outline:none}
+.sy .cb:hover .hit,.sy .cb:focus .hit,.sy .cb:focus-within .hit{fill:var(--text);fill-opacity:.08}
+.sy .ctip{display:none;pointer-events:none;overflow:visible}
+.sy .cb:hover .ctip,.sy .cb:focus .ctip,.sy .cb:focus-within .ctip{display:inline}
+.sy .ct{width:max-content;max-width:288px;background:var(--tip-bg);color:var(--tip-fg);border:1px solid var(--line2);border-radius:8px;padding:8px 10px;box-shadow:0 6px 18px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.sy .ct-l{margin-left:auto}
+.sy .ct b{font-weight:600}
+.sy .ct-top{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.sy .ct-role{display:flex;flex-direction:column;gap:2px}
+.sy .ct-k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.sy .lgm{padding:0 6px;border-radius:3px;color:var(--card)}
+.sy .lgu{font-family:var(--mono)}
+.sy .lgi{display:inline-block;width:14px;text-align:center}
+.sy .lgi.ev-ep{color:var(--attn)}
+.sy .lgi.ev-ack{color:var(--ok)}
+.sy #case-chart svg{overflow:visible;position:relative;z-index:4}
+@media (min-width:1380px){.sy #case-chart .chart-scroll{overflow:visible}}
+.sy .level-critical{background:var(--crit-bg);color:var(--crit)}.sy .level-warning{background:var(--warn-bg);color:var(--warn)}.sy .level-info{background:var(--info-bg);color:var(--info)}
+
+.sy .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.sy .chip[aria-current]{background:var(--raised);color:var(--strong);border-color:var(--line3)}.sy .chart-card summary,.sy details.card>summary{cursor:pointer}
 </style>
 </head>
 <body>
-<div class="demo-bar"><strong>Planned</strong><span>Web UI design mockup: static pages, demo data, forms do nothing.</span><a href="../demo.html">Back to the demo</a><nav aria-label="Mockup pages"><a href="index.html">Overview</a> <a href="cases.html">Cases</a> <a href="case.html" aria-current="page">Case #41</a> <a href="review.html">Review an action</a> <a href="proposals.html">Proposals</a> <a href="actions.html">Live actions</a> <a href="actions-history.html">Action history</a> <a href="findings.html">Findings</a> <a href="health.html">Health</a> <a href="config.html">Config</a> <a href="users.html">Users</a> <a href="tokens.html">Tokens</a> <a href="audit.html">Audit</a> <a href="login.html">Login</a></nav></div>
+<div class="demo-bar"><strong>Mockup</strong><span>The web UI is built; this is its design mockup: static pages, demo data, forms do nothing.</span><a href="../demo.html">Back to the demo</a><nav aria-label="Mockup pages"><a href="index.html">Overview</a> <a href="cases.html">Cases</a> <a href="case.html" aria-current="page">Case #41</a> <a href="review.html">Review an action</a> <a href="proposals.html">Proposals</a> <a href="actions.html">Live actions</a> <a href="actions-history.html">Action history</a> <a href="findings.html">Findings</a> <a href="health.html">Health</a> <a href="config.html">Config</a> <a href="users.html">Users</a> <a href="tokens.html">Tokens</a> <a href="audit.html">Audit</a> <a href="login.html">Login</a></nav></div>
 <div class="sy">
 <div class="wrap">
   <nav class="nav" aria-label="Main">
@@ -114,6 +195,87 @@ dt{color:var(--muted);font-size:12px;padding-top:2px}dd{margin:0}
     <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
       <div style="flex: 2 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 
+<section class="card chart-card" id="case-chart">
+  <h2>Findings over time · step 5m</h2>
+  <p class="chart-sum">3 checks · 42 findings · peak 190 at 09:05 · 1 block active since 09:43</p>
+  <div class="chart-scroll"><div class="cplot">
+  <svg class="cl" width="190" height="266">
+    <text class="lane-h" x="0" y="13">ACTIONS</text><text class="lane-h" x="0" y="36">EVENTS</text>
+    <text class="lab" x="0" y="78">login_rate<title>login_rate</title></text><text class="sub" x="0" y="92">21 findings · usual 15</text>
+    <text class="lab" x="0" y="138">app_5xx<title>app_5xx</title></text><text class="sub" x="0" y="152">12 findings</text>
+    <text class="lab" x="0" y="198">payload_markers<title>payload_markers</title></text><text class="sub" x="0" y="212">9 findings</text>
+    
+  </svg>
+  <svg class="cp" height="266" role="img" aria-label="Findings over time, 2026-11-29 08:45 to 2026-11-29 10:45 UTC">
+    <rect class="qfold" x="83.479%" y="4" width="6.085%" height="230"/>
+    <line class="grid" x1="0%" x2="0%" y1="60" y2="234"/><text class="tick" x="0%" y="260" text-anchor="middle">08:45</text>
+    <line class="grid" x1="15.648%" x2="15.648%" y1="60" y2="234"/><text class="tick" x="15.648%" y="260" text-anchor="middle">09:00</text>
+    <line class="grid" x1="46.958%" x2="46.958%" y1="60" y2="234"/><text class="tick" x="46.958%" y="260" text-anchor="middle">09:30</text>
+    <line class="grid" x1="78.267%" x2="78.267%" y1="60" y2="234"/><text class="tick" x="78.267%" y="260" text-anchor="middle">10:00</text>
+    <line class="grid" x1="89.563%" x2="89.563%" y1="60" y2="234"/><text class="tick" x="89.563%" y="260" text-anchor="middle">10:35</text>
+    <g>
+      <line class="base" x1="0" x2="100%" y1="114" y2="114"/>
+      <rect class="bar b-info" x="10.516%" y="106.4" width="5.053%" height="7.6"/>
+      <rect class="bar b-warning" x="15.728%" y="100.1" width="5.053%" height="13.9"/>
+      <rect class="bar b-critical" x="20.952%" y="66" width="5.053%" height="48"/>
+      <rect class="bar b-warning" x="26.164%" y="93.8" width="5.053%" height="20.2"/>
+      <rect class="bar b-info" x="31.389%" y="105.2" width="5.053%" height="8.8"/>
+      <rect class="bar b-info" x="62.685%" y="102.6" width="5.053%" height="11.4"/>
+      <rect class="bar b-warning" x="67.91%" y="98.8" width="5.053%" height="15.2"/>
+      <text class="pk" x="23.479%" y="63" text-anchor="middle">190</text><text class="pk" x="70.437%" y="95.8" text-anchor="middle">60</text><svg class="uv" width="100%" height="266" viewBox="190 0 756 266" preserveAspectRatio="none"><path class="usual" d="M268.9,111 H308.3 M308.3,110.5 H347.8 M347.8,110.5 H387.2 M387.2,110.2 H426.7 M426.7,110.2 H466.1"/></svg>
+    </g>
+    <g>
+      <line class="base" x1="0" x2="100%" y1="174" y2="174"/>
+      <rect class="bar b-warning" x="47.037%" y="150" width="5.053%" height="24"/>
+      <rect class="bar b-warning" x="52.249%" y="138" width="5.053%" height="36"/>
+      <rect class="bar b-critical" x="57.474%" y="126" width="5.053%" height="48"/>
+      <rect class="bar b-info" x="89.643%" y="150" width="5.053%" height="24"/>
+      <rect class="bar b-info" x="94.868%" y="162" width="5.053%" height="12"/>
+      <text class="pk" x="60%" y="123" text-anchor="middle">4</text><text class="pk" x="92.169%" y="147" text-anchor="middle">2</text>
+    </g>
+    <g>
+      <line class="base" x1="0" x2="100%" y1="234" y2="234"/>
+      <rect class="bar b-warning" x="0.079%" y="222" width="5.053%" height="12"/>
+      <rect class="bar b-warning" x="5.291%" y="222" width="5.053%" height="12"/>
+      <rect class="bar b-critical" x="36.601%" y="186" width="5.053%" height="48"/>
+      <rect class="bar b-warning" x="41.825%" y="210" width="5.053%" height="24"/>
+      <rect class="bar b-warning" x="78.347%" y="222" width="5.053%" height="12"/>
+      <text class="pk" x="2.606%" y="219" text-anchor="middle">1</text><text class="pk" x="39.127%" y="183" text-anchor="middle">4</text><text class="pk" x="80.873%" y="219" text-anchor="middle">1</text>
+    </g>
+    <g class="lev ev-op"><line class="evl" x1="0%" x2="0%" y1="39" y2="234"/><circle class="evc" cx="0%" cy="32" r="7"/><text class="evi" x="0%" y="35.5" text-anchor="middle">●</text><text class="evt" x="0%" dx="10" y="36">opened 08:45</text></g>
+    <g class="lev ev-ack"><line class="evl" x1="57.394%" x2="57.394%" y1="39" y2="234"/><circle class="evc" cx="57.394%" cy="32" r="7"/><text class="evi" x="57.394%" y="35.5" text-anchor="middle">✓</text><text class="evt" x="57.394%" dx="10" y="36">ack 09:40</text></g>
+    <g class="lev ev-re"><line class="evl" x1="89.563%" x2="89.563%" y1="39" y2="234"/><circle class="evc" cx="89.563%" cy="32" r="7"/><text class="evi" x="89.563%" y="35.5" text-anchor="middle">↺</text><text class="evt" x="89.563%" dx="-10" y="50" text-anchor="end">reopened 10:35</text></g>
+    <g class="lane-act"><rect class="ab am-block" x="60.529%" y="4" width="39.471%" height="12" rx="2"/><rect class="ab-fade" x="83.479%" y="4" width="6.085%" height="12"/><text class="abt" x="60.529%" dx="4" y="13">#3 block 192.0.2.10</text><text class="abt abt-on" x="100%" dx="-4" y="13" text-anchor="end">active →</text></g>
+    
+    <text class="qfold-t" x="86.521%" y="149" text-anchor="middle">30m<tspan x="86.521%" dy="12">quiet</tspan></text>
+    
+    <a class="cb" href="/findings?case=41&amp;check=login_rate&amp;from=2026-11-29T08%3A55%3A00Z&amp;to=2026-11-29T08%3A59%3A59Z" aria-label="login_rate · 2026-11-29 08:55–2026-11-29 09:00 UTC · 3 findings · max 30 · 2.5× usual · info"><rect class="hit" x="10.437%" y="64" width="5.212%" height="50"/><svg class="pin" x="15.648%" y="64"><foreignObject class="ctip" x="6" y="0" width="300" height="420"><div class="ct"><b>login_rate</b><span>2026-11-29 08:55–2026-11-29 09:00 UTC · 3 findings · max 30 · 2.5× usual · info</span></div></foreignObject></svg></a>
+    <a class="cb" href="/findings?case=41&amp;check=login_rate&amp;from=2026-11-29T09%3A00%3A00Z&amp;to=2026-11-29T09%3A04%3A59Z" aria-label="login_rate · 2026-11-29 09:00–2026-11-29 09:05 UTC · 3 findings · max 55 · 3.9× usual · warning"><rect class="hit" x="15.648%" y="64" width="5.212%" height="50"/><svg class="pin" x="20.873%" y="64"><foreignObject class="ctip" x="6" y="0" width="300" height="420"><div class="ct"><b>login_rate</b><span>2026-11-29 09:00–2026-11-29 09:05 UTC · 3 findings · max 55 · 3.9× usual · warning</span></div></foreignObject></svg></a>
+    <a class="cb" href="/findings?case=41&amp;check=login_rate&amp;from=2026-11-29T09%3A05%3A00Z&amp;to=2026-11-29T09%3A09%3A59Z" aria-label="login_rate · 2026-11-29 09:05–2026-11-29 09:10 UTC · 3 findings · max 190 · 14× usual · critical"><rect class="hit" x="20.873%" y="64" width="5.212%" height="50"/><svg class="pin" x="26.085%" y="64"><foreignObject class="ctip" x="6" y="0" width="300" height="420"><div class="ct"><b>login_rate</b><span>2026-11-29 09:05–2026-11-29 09:10 UTC · 3 findings · max 190 · 14× usual · critical</span></div></foreignObject></svg></a>
+    <a class="cb" href="/findings?case=41&amp;check=login_rate&amp;from=2026-11-29T09%3A10%3A00Z&amp;to=2026-11-29T09%3A14%3A59Z" aria-label="login_rate · 2026-11-29 09:10–2026-11-29 09:15 UTC · 3 findings · max 80 · 5.3× usual · warning"><rect class="hit" x="26.085%" y="64" width="5.212%" height="50"/><svg class="pin" x="31.31%" y="64"><foreignObject class="ctip" x="6" y="0" width="300" height="420"><div class="ct"><b>login_rate</b><span>2026-11-29 09:10–2026-11-29 09:15 UTC · 3 findings · max 80 · 5.3× usual · warning</span></div></foreignObject></svg></a>
+    <a class="cb" href="/findings?case=41&amp;check=login_rate&amp;from=2026-11-29T09%3A15%3A00Z&amp;to=2026-11-29T09%3A19%3A59Z" aria-label="login_rate · 2026-11-29 09:15–2026-11-29 09:20 UTC · 3 findings · max 35 · 2.3× usual · info"><rect class="hit" x="31.31%" y="64" width="5.212%" height="50"/><svg class="pin" x="31.31%" y="64"><foreignObject class="ctip" x="-306" y="0" width="300" height="420"><div class="ct ct-l"><b>login_rate</b><span>2026-11-29 09:15–2026-11-29 09:20 UTC · 3 findings · max 35 · 2.3× usual · info</span></div></foreignObject></svg></a>
+    <a class="cb" href="/findings?case=41&amp;check=login_rate&amp;from=2026-11-29T09%3A45%3A00Z&amp;to=2026-11-29T09%3A49%3A59Z" aria-label="login_rate · 2026-11-29 09:45–2026-11-29 09:50 UTC · 3 findings · max 45 · info"><rect class="hit" x="62.606%" y="64" width="5.212%" height="50"/><svg class="pin" x="62.606%" y="64"><foreignObject class="ctip" x="-306" y="0" width="300" height="420"><div class="ct ct-l"><b>login_rate</b><span>2026-11-29 09:45–2026-11-29 09:50 UTC · 3 findings · max 45 · info</span><span>during #3 block</span></div></foreignObject></svg></a>
+    <a class="cb" href="/findings?case=41&amp;check=login_rate&amp;from=2026-11-29T09%3A50%3A00Z&amp;to=2026-11-29T09%3A54%3A59Z" aria-label="login_rate · 2026-11-29 09:50–2026-11-29 09:55 UTC · 3 findings · max 60 · warning"><rect class="hit" x="67.831%" y="64" width="5.212%" height="50"/><svg class="pin" x="67.831%" y="64"><foreignObject class="ctip" x="-306" y="0" width="300" height="420"><div class="ct ct-l"><b>login_rate</b><span>2026-11-29 09:50–2026-11-29 09:55 UTC · 3 findings · max 60 · warning</span><span>during #3 block</span></div></foreignObject></svg></a>
+    <a class="cb" href="/findings?case=41&amp;check=app_5xx&amp;from=2026-11-29T09%3A30%3A00Z&amp;to=2026-11-29T09%3A34%3A59Z" aria-label="app_5xx · 2026-11-29 09:30–2026-11-29 09:35 UTC · 2 findings · warning"><rect class="hit" x="46.958%" y="124" width="5.212%" height="50"/><svg class="pin" x="46.958%" y="124"><foreignObject class="ctip" x="-306" y="0" width="300" height="420"><div class="ct ct-l"><b>app_5xx</b><span>2026-11-29 09:30–2026-11-29 09:35 UTC · 2 findings · warning</span></div></foreignObject></svg></a>
+    <a class="cb" href="/findings?case=41&amp;check=app_5xx&amp;from=2026-11-29T09%3A35%3A00Z&amp;to=2026-11-29T09%3A39%3A59Z" aria-label="app_5xx · 2026-11-29 09:35–2026-11-29 09:40 UTC · 3 findings · warning"><rect class="hit" x="52.169%" y="124" width="5.212%" height="50"/><svg class="pin" x="52.169%" y="124"><foreignObject class="ctip" x="-306" y="0" width="300" height="420"><div class="ct ct-l"><b>app_5xx</b><span>2026-11-29 09:35–2026-11-29 09:40 UTC · 3 findings · warning</span></div></foreignObject></svg></a>
+    <a class="cb" href="/findings?case=41&amp;check=app_5xx&amp;from=2026-11-29T09%3A40%3A00Z&amp;to=2026-11-29T09%3A44%3A59Z" aria-label="app_5xx · 2026-11-29 09:40–2026-11-29 09:45 UTC · 4 findings · critical"><rect class="hit" x="57.394%" y="124" width="5.212%" height="50"/><svg class="pin" x="57.394%" y="124"><foreignObject class="ctip" x="-306" y="0" width="300" height="420"><div class="ct ct-l"><b>app_5xx</b><span>2026-11-29 09:40–2026-11-29 09:45 UTC · 4 findings · critical</span><span>during #3 block</span></div></foreignObject></svg></a>
+    <a class="cb" href="/findings?case=41&amp;check=app_5xx&amp;from=2026-11-29T10%3A35%3A00Z&amp;to=2026-11-29T10%3A39%3A59Z" aria-label="app_5xx · 2026-11-29 10:35–2026-11-29 10:40 UTC · 2 findings · info"><rect class="hit" x="89.563%" y="124" width="5.212%" height="50"/><svg class="pin" x="89.563%" y="124"><foreignObject class="ctip" x="-306" y="0" width="300" height="420"><div class="ct ct-l"><b>app_5xx</b><span>2026-11-29 10:35–2026-11-29 10:40 UTC · 2 findings · info</span><span>during #3 block</span></div></foreignObject></svg></a>
+    <a class="cb" href="/findings?case=41&amp;check=app_5xx&amp;from=2026-11-29T10%3A40%3A00Z&amp;to=2026-11-29T10%3A44%3A59Z" aria-label="app_5xx · 2026-11-29 10:40–2026-11-29 10:45 UTC · 1 finding · info"><rect class="hit" x="94.788%" y="124" width="5.212%" height="50"/><svg class="pin" x="94.788%" y="124"><foreignObject class="ctip" x="-306" y="0" width="300" height="420"><div class="ct ct-l"><b>app_5xx</b><span>2026-11-29 10:40–2026-11-29 10:45 UTC · 1 finding · info</span><span>during #3 block</span></div></foreignObject></svg></a>
+    <a class="cb" href="/findings?case=41&amp;check=payload_markers&amp;from=2026-11-29T08%3A45%3A00Z&amp;to=2026-11-29T08%3A49%3A59Z" aria-label="payload_markers · 2026-11-29 08:45–2026-11-29 08:50 UTC · 2 findings · max 1 · warning"><rect class="hit" x="0%" y="184" width="5.212%" height="50"/><svg class="pin" x="5.212%" y="184"><foreignObject class="ctip" x="6" y="0" width="300" height="420"><div class="ct"><b>payload_markers</b><span>2026-11-29 08:45–2026-11-29 08:50 UTC · 2 findings · max 1 · warning</span></div></foreignObject></svg></a>
+    <a class="cb" href="/findings?case=41&amp;check=payload_markers&amp;from=2026-11-29T08%3A50%3A00Z&amp;to=2026-11-29T08%3A54%3A59Z" aria-label="payload_markers · 2026-11-29 08:50–2026-11-29 08:55 UTC · 1 finding · max 1 · warning"><rect class="hit" x="5.212%" y="184" width="5.212%" height="50"/><svg class="pin" x="10.437%" y="184"><foreignObject class="ctip" x="6" y="0" width="300" height="420"><div class="ct"><b>payload_markers</b><span>2026-11-29 08:50–2026-11-29 08:55 UTC · 1 finding · max 1 · warning</span></div></foreignObject></svg></a>
+    <a class="cb" href="/findings?case=41&amp;check=payload_markers&amp;from=2026-11-29T09%3A20%3A00Z&amp;to=2026-11-29T09%3A24%3A59Z" aria-label="payload_markers · 2026-11-29 09:20–2026-11-29 09:25 UTC · 3 findings · max 4 · critical"><rect class="hit" x="36.521%" y="184" width="5.212%" height="50"/><svg class="pin" x="36.521%" y="184"><foreignObject class="ctip" x="-306" y="0" width="300" height="420"><div class="ct ct-l"><b>payload_markers</b><span>2026-11-29 09:20–2026-11-29 09:25 UTC · 3 findings · max 4 · critical</span></div></foreignObject></svg></a>
+    <a class="cb" href="/findings?case=41&amp;check=payload_markers&amp;from=2026-11-29T09%3A25%3A00Z&amp;to=2026-11-29T09%3A29%3A59Z" aria-label="payload_markers · 2026-11-29 09:25–2026-11-29 09:30 UTC · 2 findings · max 2 · warning"><rect class="hit" x="41.746%" y="184" width="5.212%" height="50"/><svg class="pin" x="41.746%" y="184"><foreignObject class="ctip" x="-306" y="0" width="300" height="420"><div class="ct ct-l"><b>payload_markers</b><span>2026-11-29 09:25–2026-11-29 09:30 UTC · 2 findings · max 2 · warning</span></div></foreignObject></svg></a>
+    <a class="cb" href="/findings?case=41&amp;check=payload_markers&amp;from=2026-11-29T10%3A00%3A00Z&amp;to=2026-11-29T10%3A04%3A59Z" aria-label="payload_markers · 2026-11-29 10:00–2026-11-29 10:05 UTC · 1 finding · max 1 · warning"><rect class="hit" x="78.267%" y="184" width="5.212%" height="50"/><svg class="pin" x="78.267%" y="184"><foreignObject class="ctip" x="-306" y="0" width="300" height="420"><div class="ct ct-l"><b>payload_markers</b><span>2026-11-29 10:00–2026-11-29 10:05 UTC · 1 finding · max 1 · warning</span><span>during #3 block</span></div></foreignObject></svg></a>
+    <g class="cb" tabindex="0" aria-label="opened"><svg class="pin" x="0%" y="25"><rect class="hit" x="-7" y="0" width="14" height="14"/></svg><svg class="pin" x="0.926%" y="42"><foreignObject class="ctip" x="6" y="0" width="300" height="420"><div class="ct"><b>opened</b><span>opened</span></div></foreignObject></svg></g>
+    <g class="cb" tabindex="0" aria-label="status open -&gt; ack: looking"><svg class="pin" x="57.394%" y="25"><rect class="hit" x="-7" y="0" width="14" height="14"/></svg><svg class="pin" x="56.468%" y="42"><foreignObject class="ctip" x="-306" y="0" width="300" height="420"><div class="ct ct-l"><b>ack</b><span>status open -&gt; ack: looking</span></div></foreignObject></svg></g>
+    <g class="cb" tabindex="0" aria-label="reopened: level critical is above warning"><svg class="pin" x="89.563%" y="25"><rect class="hit" x="-7" y="0" width="14" height="14"/></svg><svg class="pin" x="88.638%" y="42"><foreignObject class="ctip" x="-306" y="0" width="300" height="420"><div class="ct ct-l"><b>reopened</b><span>reopened: level critical is above warning</span></div></foreignObject></svg></g>
+    <a class="cb" href="/actions/3" aria-label="#3 block ip 192.0.2.10"><rect class="hit" x="60.529%" y="4" width="39.471%" height="12"/><svg class="pin" x="60.529%" y="20"><foreignObject class="ctip" x="-306" y="0" width="300" height="420"><div class="ct ct-l"><b>#3 block ip 192.0.2.10</b><span>module edge</span><span>decided by local:alice at 2026-11-29 09:42 UTC</span><span>applied 2026-11-29 09:43 UTC</span><span>ends 2026-11-29 11:43 UTC, in 56m</span><span>14 findings in the buckets it covers</span></div></foreignObject></svg></a>
+    
+  </svg>
+  </div></div>
+  <p class="muted chart-legend"><span class="lv level-info">info</span> <span class="lv level-warning">warning</span> <span class="lv level-critical">critical</span> <span class="lgm am-block">block</span> · <span class="lgu">- - usual</span> · <span class="lgi ev-op">●</span> opened · <span class="lgi ev-ack">✓</span> ack · <span class="lgi ev-re">↺</span> reopened</p>
+</section>
+
         <section class="card" aria-labelledby="head">
           <h2 id="head">Case</h2>
           <dl>
@@ -121,6 +283,7 @@ dt{color:var(--muted);font-size:12px;padding-top:2px}dd{margin:0}
             <dt>Needs you</dt><dd class="warn">yes, now · an action waits for approval</dd>
             <dt>When</dt><dd>2026-11-29 08:45–10:36 UTC <span class="muted">(1 h 51 min)</span></dd>
             <dt>Who</dt><dd><span class="mono">ip 203.0.113.7</span> · <span class="mono">prefix 203.0.113.0/24</span></dd>
+            <dt>Network</dt><dd class="mono">203.0.113.7 · AS64500 Example Hosting · hosting</dd>
             <dt>Levels</dt><dd>case critical · rule level critical · findings warning</dd>
             <dt>Tags</dt><dd style="display: flex; flex-wrap: wrap; gap: 6px"><span class="tag">agent-page-reader</span><span class="tag">payload-reached-app</span><span class="tag">rails</span></dd>
             <dt>Related</dt><dd>seen before in case <a href="#">#29</a></dd>

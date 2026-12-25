@@ -15,6 +15,9 @@ The Slack screens come from `notify.Samples()` through the real Slack renderer
 demo database, which the tool fills through the real case engine. All data is
 neutral: `example.com` and RFC 5737 and RFC 3849 addresses.
 
+`CodePublic` in `internal/tools/site/main.go` is false while the public repository
+holds no code: the pages then leave out links to the docs and the install command.
+
 `go test ./internal/tools/site` fails when a generated page is out of date.
 After a change to a message, a command's output or a template, run
 `go run ./internal/tools/site` and commit the pages.
